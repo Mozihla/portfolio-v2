@@ -396,10 +396,10 @@ a.ix-r:hover .arr{transform:translate(2px,-2px)}
 .focus h3{font-size:14px;font-weight:400;color:var(--white);margin-bottom:10px}
 .focus li{font-size:14px;line-height:1.75;color:var(--grey)}
 .exp{border-top:1px solid var(--rule)}
-.exp-h{margin:0;padding:22px 0 10px;border-bottom:1px solid var(--rule);font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-2);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
-.exp-h:first-child{padding-top:14px}
-.exp-h small{font-size:12px;letter-spacing:0;text-transform:none;color:var(--grey)}
-.exp-tag{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid var(--rule);border-radius:999px;font-style:normal;font-size:11px;line-height:18px;color:var(--grey);vertical-align:1px}
+.exp-tabs{margin-bottom:14px}
+.exp-note{margin:0;padding:12px 0;border-bottom:1px solid var(--rule);font-size:13px;color:var(--grey)}
+.prev-g{display:grid;gap:18px}
+.prev-g h3{font-size:14px;font-weight:400;color:var(--white);margin:0 0 4px}
 .exp-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) 110px;gap:var(--gap);padding:14px 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.55}
 .exp-r b{font-weight:400;color:var(--white)}
 .exp-r span{color:var(--grey)}
@@ -1113,14 +1113,20 @@ const STATS = [
   ["1,000+","Users in the first 24 hours","Scrim launch · acquired by Chimoney"]
 ];
 const EXP = [
-  ["Interswitch Group","Lead product designer across the Verve ecosystem and QuickTeller Remit.","2024—present"],
+  ["Interswitch Group","Lead product designer across the Verve ecosystem and QuickTeller Remit.","2024—present","f"],
   ["Altovida","Built the group brand, then designed Drop, DropCart and Rivr.","2026","c"],
-  ["Renmoney MFB","Led design for credit evaluation engines and the customer side of lending, savings, investments, banking and KYC. Built Renny.","2022—24"],
+  ["Renmoney MFB","Led design for credit evaluation engines and the customer side of lending, savings, investments, banking and KYC. Built Renny.","2022—24","f"],
   ["PressOne Africa","Designed a B2B telephony platform end to end: manager and agent apps, onboarding, help centre, international expansion.","2024—25","c"],
   ["Baige Technologies","Banking and wallet-as-a-service platforms, personal and business banking apps, agency banking and their consoles.","2023—25","c"],
-  ["Scrim","Co-founder. Brand, design system and product for a cross-border social payments app, through to acquisition by Chimoney.","Co-founder"]
+  ["Scrim","Co-founder. Brand, design system and product for a cross-border social payments app, through to acquisition by Chimoney.","Co-founder","v"],
+  ["Solbase","Co-founder.","Co-founder","v"]
 ];
-const PREV = "Interswitch, Verve, Renmoney, PressOne, Baige, Altovida, Rivr, DropCart, Startbutton, Sendchamp, Bumpa, Chimoney, Scrim, Solbase, Krane, Centric by Davu AI, Lendsqr, Techcircle, Strategy 360, Intel AI, Anwrk, Society, Unispend, Whoscore, Keep Finance, Igho Maraki Studio";
+const PREV = [
+  ["f","Full-time","Interswitch, Verve, Renmoney, Sendchamp, Strategy 360"],
+  ["c","Consulting","PressOne, Baige, Altovida, Rivr, DropCart, Startbutton, Bumpa, Krane, Centric by Davu AI, Lendsqr, Techcircle, Intel AI, Anwrk, Society, Unispend, Whoscore, Keep Finance, Igho Maraki Studio"],
+  ["v","Venture","Scrim, Solbase, Chimoney (acquired Scrim)"]
+];
+const EXP_TABS = [["f","Full-time"],["c","Consulting"],["v","Venture"]];
 
 /* ========================= helpers ========================= */
 const $ = s => document.querySelector(s);
@@ -1409,8 +1415,11 @@ function About(){
       <div><h3>Design</h3><ul><li>Product design, 0 → 1 and after</li><li>Design systems & governance</li><li>Brand & creative direction</li><li>Interaction & motion</li></ul></div>
       <div><h3>Strategy</h3><ul><li>Product strategy</li><li>Go-to-market</li><li>UX research & audits</li><li>Mixpanel, UXCam, Firebase</li></ul></div>
       <div><h3>Build</h3><ul><li>Prototypes in Base44 & Claude</li><li>Front-end & design engineering</li><li>Design QA</li><li>Launch & iteration</li></ul></div></div></div>
-    <div class="row"><p class="lab">Experience</p><div class="exp">${(()=>{ const row = ([a,b,c,t])=>`<div class="exp-r" data-r><b>${a}${t==="c"?` <em class="exp-tag">Consulting</em>`:""}</b><span>${b}</span><i>${c}</i></div>`; return `<p class="exp-h" data-r>Full-time</p>${EXP.filter(e=>e[3]!=="c").map(row).join("")}<p class="exp-h" data-r>Consulting <small>Project-based work, alongside full-time roles</small></p>${EXP.filter(e=>e[3]==="c").map(row).join("")}`; })()}</div></div>
-    <div class="row"><p class="lab">Previously worked with</p><p class="prev" data-r>${PREV}</p></div>
+    <div class="row"><p class="lab">Experience</p><div>
+      <div class="filters exp-tabs" role="tablist" aria-label="Experience type">${EXP_TABS.map(([k,l],i)=>`<button type="button" class="chip" role="tab" data-exp="${k}" aria-pressed="${i===0}" aria-selected="${i===0}">${l}<span class="n">${EXP.filter(e=>e[3]===k).length}</span></button>`).join("")}</div>
+      ${EXP_TABS.map(([k],i)=>`<div class="exp" data-exp-p="${k}" role="tabpanel"${i?" hidden":""}>${k==="c"?`<p class="exp-note">Project-based work, alongside full-time roles.</p>`:""}${EXP.filter(e=>e[3]===k).map(([a,b,c])=>`<div class="exp-r"><b>${a}</b><span>${b}</span><i>${c}</i></div>`).join("")}</div>`).join("")}
+    </div></div>
+    <div class="row"><p class="lab">Previously worked with</p><div class="prev-g" data-r>${PREV.map(([k,l,t])=>`<div><h3>${l}</h3><p class="prev">${t}</p></div>`).join("")}</div></div>
   </section>`;
 }
 function WordsStrip(){
@@ -1900,6 +1909,9 @@ document.addEventListener("click", e => {
     const ok = () => { toast("Email copied — " + CONFIG.email); if(c.classList.contains("btn")){ const l = c.innerHTML; c.classList.add("is-copied"); c.textContent = "Copied ✓"; setTimeout(()=>{ c.innerHTML = l; c.classList.remove("is-copied"); }, 1800); } };
     (navigator.clipboard ? navigator.clipboard.writeText(CONFIG.email) : Promise.reject()).then(ok, ()=>toast(CONFIG.email)); return; }
   const mo = e.target.closest("[data-more]"); if(mo){ $("#ix").classList.add("open"); mo.remove(); return; }
+  const et = e.target.closest("[data-exp]"); if(et){ e.preventDefault(); const k = et.dataset.exp;
+    document.querySelectorAll("[data-exp]").forEach(b => { const on = b.dataset.exp===k; b.setAttribute("aria-pressed", on); b.setAttribute("aria-selected", on); });
+    document.querySelectorAll("[data-exp-p]").forEach(p => p.hidden = p.dataset.expP!==k); return; }
   const fc = e.target.closest("[data-filter]"); if(fc){ e.preventDefault(); applyFilter(fc.dataset.filter); return; }
   const m = e.target.closest("[data-menu]");
   if(m){ const s = $("#mnav"), open = s.hidden; s.hidden = !open; m.setAttribute("aria-expanded", open); m.textContent = open ? "Close" : "Menu"; open ? lenis&&lenis.stop() : lenis&&lenis.start(); return; }
