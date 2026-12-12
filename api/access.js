@@ -64,15 +64,16 @@ function locks() {
     const j = html.indexOf(";\n", i);
     return JSON.parse(html.slice(i + name.length + 10, j));
   };
-  const S = grab("STRAT_LOCK"), D = grab("DS_LOCK");
-  const docs = grab("STRAT_DOCS") || [];
-  LOCKS = { S, D, docs };
+  const S = grab("STRAT_LOCK"), D = grab("DS_LOCK"), P = grab("PROTO_LOCK");
+  const docs = grab("STRAT_DOCS") || [], protos = grab("PROTO_DOCS") || [];
+  LOCKS = { S, D, P, docs, protos };
   return LOCKS;
 }
-/* The catalogue of what can be requested: decks (s) and locked design systems (d) */
+/* The catalogue of what can be requested: decks (s), locked design systems (d) and live prototypes (p) */
 function catalogue() {
-  const { D, docs } = locks();
+  const { D, docs, protos } = locks();
   const out = {};
+  (protos || []).forEach(d => { out[d.slug] = { kind: "p", title: d.short + " (live prototype)", client: d.client }; });
   (docs || []).forEach(d => { out[d.slug] = { kind: "s", title: d.title, client: d.client }; });
   ((D && D.items) || []).forEach(d => { out[d.slug] = { kind: "d", title: d.title, client: d.client }; });
   return out;
@@ -80,8 +81,8 @@ function catalogue() {
 const KEYS = {};
 function keyFor(kind) {
   if (KEYS[kind]) return KEYS[kind];
-  const L = kind === "s" ? locks().S : locks().D;
-  const code = (kind === "s" ? process.env.STRAT_CODE : process.env.DS_CODE) || process.env.ACCESS_CODE || "";
+  const L = kind === "s" ? locks().S : kind === "p" ? locks().P : locks().D;
+  const code = (kind === "s" ? process.env.STRAT_CODE : kind === "p" ? process.env.PROTO_CODE : process.env.DS_CODE) || process.env.ACCESS_CODE || "";
   if (!L || !/^\d{4}$/.test(code)) throw Object.assign(new Error("ACCESS_CODE is not set"), { code: "setup" });
   KEYS[kind] = crypto.pbkdf2Sync(code, Buffer.from(L.salt, "base64"), L.iter, 32, "sha256");
   return KEYS[kind];
@@ -96,6 +97,10 @@ const MAPS = {};
 function smap() {   // slug → [/assets/s/<hash>.bin, …]
   if (!MAPS.s) { const S = locks().S; MAPS.s = JSON.parse(gcmOpen(keyFor("s"), Buffer.from(S.iv, "base64"), Buffer.from(S.ct, "base64")).toString("utf8")); }
   return MAPS.s;
+}
+function pmap() {  // slug → /assets/p/<hash>.bin
+  if (!MAPS.p) { const P = locks().P; MAPS.p = JSON.parse(gcmOpen(keyFor("p"), Buffer.from(P.iv, "base64"), Buffer.from(P.ct, "base64")).toString("utf8")); }
+  return MAPS.p;
 }
 function dlist() {  // [{slug, …case study…}]
   if (!MAPS.d) { const D = locks().D; MAPS.d = JSON.parse(gcmOpen(keyFor("d"), Buffer.from(D.iv, "base64"), Buffer.from(D.ct, "base64")).toString("utf8")); }
@@ -281,6 +286,19 @@ function file(req, res) {
     if (!blob) { res.statusCode = 404; return res.end(); }
     const buf = Buffer.from(blob.toString("utf8").trim(), "base64");
     data = gcmOpen(keyFor("d"), buf.subarray(0, 12), buf.subarray(12));
+  } else if (q.k === "p") {
+    // a whole live prototype: decrypt, unzip, serve as a sandboxed page
+    const slug = String(q.slug || "");
+    const p = allowed(g, slug) && pmap()[slug];
+    const blob = p && readAsset(p);
+    if (!blob) { res.statusCode = 404; return res.end(); }
+    const html = require("zlib").gunzipSync(gcmOpen(keyFor("p"), blob.subarray(0, 12), blob.subarray(12)));
+    res.statusCode = 200;
+    res.setHeader("content-type", "text/html; charset=utf-8");
+    res.setHeader("content-security-policy", "sandbox allow-scripts allow-forms allow-modals allow-popups allow-downloads");
+    res.setHeader("cache-control", "private, max-age=3600");
+    res.setHeader("x-robots-tag", "noindex");
+    return res.end(html);
   } else { res.statusCode = 400; return res.end(); }
   res.statusCode = 200;
   res.setHeader("content-type", "image/webp");

@@ -22,7 +22,7 @@
   ],
   "functions": {
     "api/access.js": {
-      "includeFiles": "{index.html,assets/s/**,media/vault/**}",
+      "includeFiles": "{index.html,assets/s/**,assets/p/**,media/vault/**}",
       "maxDuration": 10
     }
   }
