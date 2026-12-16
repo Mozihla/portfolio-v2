@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Direct, rebuilt from the ground up · A case study by Dammy Olayiwola</title>
+<meta name="x-claude-search" content="A long-form, interactive product design case study about the redesign of the Credit Direct mobile app and website. Readers scroll through chapters on the old app, the data, strategy, research, AI-made 3D assets, the new screens, team leadership, launch and credits. Bright sky-blue editorial pages with phone mock-ups, a before and after slider, tabs and charts.">
+<meta name="description" content="How the Credit Direct app went from a place people passed through to a place they keep their money. Design led by Damilola Olayiwola, mobile and web, live November 2026.">
+<meta property="og:title" content="Credit Direct, rebuilt from the ground up">
+<meta property="og:description" content="The story of the new Credit Direct app, from the first audit to launch. Mobile and web design led by Dammy Olayiwola.">
+<meta property="og:image" content="https://madebydammy.xyz/credit-direct/img/og.jpg">
+<meta property="og:url" content="https://madebydammy.xyz/credit-direct">
+<link rel="canonical" href="https://madebydammy.xyz/credit-direct">
+<link rel="icon" href="/favicon-32.png">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400;500;600;700&family=Funnel+Display:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fa; --paper:#ffffff; --ink:#0b1220; --ink2:#3a4356; --mute:#6b7488; --line:#e3e7ef;
+  --blue:#0b5fd9; --blue2:#1f7bf2; --navy:#061a44; --navy2:#0a2763; --sky:#dbe9ff;
+  --sun:#f6b53a; --leaf:#5fa344; --berry:#b3125e;
+  --h:"Asta Sans","Funnel Display",system-ui,sans-serif; --b:"Funnel Display",system-ui,sans-serif; --s:"Instrument Serif",Georgia,serif;
+  --r:22px; --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--b);font-size:18px;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+::selection{background:var(--sun);color:var(--ink)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+h1,h2,h3,h4{font-family:var(--h);font-weight:700;letter-spacing:-.035em;line-height:1.02}
+h2{font-size:clamp(38px,5.6vw,76px)}
+h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.025em;line-height:1.1}
+.serif{font-family:var(--s);font-weight:400;font-style:italic;letter-spacing:-.01em}
+.lab{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--mute)}
+.lede{font-size:clamp(19px,1.7vw,23px);line-height:1.5;color:var(--ink2);max-width:760px}
+p+p{margin-top:1em}
+.muted{color:var(--mute)}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:16px;padding:14px 22px;background:rgba(244,246,250,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,transform .4s}
+.bar.on{border-color:var(--line)}
+.bar .me{font-family:var(--h);font-weight:700;letter-spacing:-.03em;font-size:17px;text-decoration:none;white-space:nowrap}
+.bar .me span{color:var(--blue)}
+.chap{flex:1;display:flex;gap:4px;justify-content:center;overflow-x:auto;scrollbar-width:none}
+.chap::-webkit-scrollbar{display:none}
+.chap a{font-size:13px;text-decoration:none;color:var(--mute);padding:6px 11px;border-radius:99px;white-space:nowrap;transition:.25s}
+.chap a:hover{color:var(--ink)}
+.chap a.act{background:var(--ink);color:#fff}
+.bar .share{font-size:13px;padding:8px 14px;border-radius:99px;background:var(--blue);color:#fff;white-space:nowrap}
+.prog{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--sun));z-index:60;width:0}
+@media(max-width:860px){.chap{display:none}.bar{justify-content:space-between}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;padding:120px 0 60px;background:linear-gradient(180deg,#0a5ed8 0%,#2a87f0 70%,#4aa0f7 100%);color:#fff;overflow:hidden}
+.hero .bgimg{position:absolute;top:0;bottom:0;right:0;width:min(46vw,760px);background:url(/credit-direct/img/hero-phone.webp) left center/cover no-repeat}
+.hero .bgimg{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
+.hero .wrap{position:relative;z-index:2;display:flex;flex-direction:column;min-height:calc(100svh - 180px);justify-content:center}
+.hero .lab{color:rgba(255,255,255,.8)}
+.hero h1{font-size:clamp(52px,9vw,132px);max-width:900px;margin:22px 0 26px}
+.hero h1 .serif{font-weight:400;color:#ffe08a}
+.hero .lede{color:rgba(255,255,255,.88);max-width:620px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:56px;max-width:900px;background:rgba(255,255,255,.22);border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+.meta div{padding:16px 18px;background:rgba(6,40,110,.35);backdrop-filter:blur(8px)}
+.meta b{display:block;font-weight:500;font-size:15px;color:#fff;margin-top:4px;line-height:1.35}
+.meta small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.ribbon{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:26px;padding:9px 16px 9px 10px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);font-size:14px;text-decoration:none}
+.ribbon i{width:24px;height:24px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-style:normal;color:var(--navy);font-size:13px}
+.scrollcue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;z-index:3}
+@media(max-width:860px){
+  .hero{background:#0b5fd9}
+  .hero .bgimg{width:100%;background-position:center top;opacity:.28}
+  .hero .bgimg{-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
+  .meta{grid-template-columns:1fr 1fr}
+}
+
+/* sections */
+section{position:relative;padding:130px 0}
+.chapno{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.chapno em{font-style:normal;font-family:var(--h);font-weight:700;font-size:14px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff}
+.dark{background:var(--navy);color:#e9eefb}
+.dark .lede,.dark p{color:#b9c5e3}
+.dark .lab{color:#8ea2d1}
+.dark .chapno em{background:var(--sun);color:var(--navy)}
+.sky{background:linear-gradient(180deg,#eaf2ff,#f4f6fa)}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:start}
+@media(max-width:960px){.split{grid-template-columns:1fr;gap:40px}section{padding:90px 0}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* glance */
+.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.glance .card h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:var(--b);font-weight:500;color:var(--blue);margin-bottom:14px}
+.glance .card p{font-size:17px;color:var(--ink2)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
+.stat{padding:26px 26px 24px;border-radius:var(--r);background:var(--ink);color:#fff}
+.stat b{display:block;font-family:var(--h);font-size:clamp(38px,4.4vw,58px);letter-spacing:-.04em;line-height:1}
+.stat span{display:block;margin-top:10px;font-size:15px;color:#c8cfdf;line-height:1.4}
+.stat:nth-child(2){background:var(--blue)}.stat:nth-child(3){background:var(--sun);color:var(--ink)}.stat:nth-child(3) span{color:#4a3a10}.stat:nth-child(4){background:var(--leaf)}.stat:nth-child(4) span{color:#eaf6e2}
+@media(max-width:960px){.glance{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+
+/* before after */
+.ba{position:relative;width:min(380px,100%);aspect-ratio:390/844;margin:0 auto;border-radius:44px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(6,26,68,.45),0 0 0 10px #0b1220;user-select:none;touch-action:pan-y;background:#fff}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.ba .after{clip-path:inset(0 0 0 var(--p,50%))}
+.ba .knob{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
+.ba .knob::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:18px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.ba .tag{position:absolute;bottom:16px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:rgba(11,18,32,.82);color:#fff;pointer-events:none}
+.ba .tag.l{left:14px}.ba .tag.r{right:14px;background:var(--blue)}
+.cap{font-size:14px;color:var(--mute);margin-top:16px;text-align:center}
+
+/* pain explorer */
+.pains{display:grid;grid-template-columns:330px 1fr;gap:28px;margin-top:56px;align-items:start}
+.plist{display:flex;flex-direction:column;gap:6px}
+.plist button{text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--paper);display:flex;gap:12px;align-items:baseline;transition:.25s;font-size:16px;line-height:1.35}
+.plist button i{font-style:normal;font-family:var(--h);font-weight:700;color:var(--mute);font-size:13px;min-width:20px}
+.plist button:hover{border-color:#c9d3e6}
+.plist button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plist button.on i{color:var(--sun)}
+.pview{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:sticky;top:90px}
+.pview .img{background:#062a6b;aspect-ratio:16/9;cursor:zoom-in}
+.pview img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.pview .txt{padding:22px 26px 26px}
+.pview h4{font-family:var(--h);font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
+.pview p{color:var(--ink2);font-size:16px}
+@media(max-width:960px){.pains{grid-template-columns:1fr}.pview{position:relative;top:0;order:-1}}
+.quoteband{margin-top:70px;padding:44px;border-radius:var(--r);background:var(--sky);font-family:var(--h);font-size:clamp(24px,3vw,40px);letter-spacing:-.03em;line-height:1.15}
+.quoteband small{display:block;font-family:var(--b);font-size:14px;letter-spacing:0;color:var(--mute);margin-top:16px}
+
+/* funnel */
+.funnel{margin-top:56px;display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+.fbox{background:#0b2560;border:1px solid #1b3a7d;border-radius:var(--r);padding:30px}
+.frow{margin-top:22px}
+.frow .top{display:flex;justify-content:space-between;font-size:15px;color:#c6d2ee;margin-bottom:8px;gap:12px}
+.frow .top b{color:#fff;font-weight:500}
+.track{height:44px;border-radius:12px;background:#112f73;overflow:hidden}
+.fill{height:100%;width:0;border-radius:12px;background:linear-gradient(90deg,#3d8bff,#7fb5ff);transition:width 1.6s cubic-bezier(.2,.7,.2,1);display:flex;align-items:center;justify-content:flex-end;padding-right:14px;font-family:var(--h);font-weight:700;color:#071a44;font-size:15px;white-space:nowrap}
+.fill.warn{background:linear-gradient(90deg,#f6b53a,#ffd27a)}
+.fill.warn[style*="width"]{min-width:72px}
+.fnote{font-size:14px;color:#8ea2d1;margin-top:18px}
+.gauge{display:flex;flex-direction:column}
+.gauge .ring{position:relative;width:200px;height:200px;margin:22px auto 10px}
+.gauge svg{transform:rotate(-90deg)}
+.gauge .ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--h);font-size:48px;letter-spacing:-.04em;color:#fff}
+.gauge p{font-size:15px;text-align:center}
+.legend{display:flex;gap:16px;justify-content:center;font-size:13px;color:#b9c5e3;margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+@media(max-width:960px){.funnel{grid-template-columns:1fr}}
+.voices{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:14px;margin-top:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.voice{scroll-snap-align:start;background:#0b2560;border:1px solid #1b3a7d;border-radius:18px;padding:22px}
+.voice q{display:block;font-family:var(--s);font-style:italic;font-size:23px;line-height:1.2;color:#fff;quotes:"“" "”"}
+.voice span{display:block;margin-top:14px;font-size:14px;color:#8ea2d1;line-height:1.4}
+.bigline{margin-top:80px;text-align:center;font-family:var(--h);font-size:clamp(44px,7vw,104px);letter-spacing:-.045em;line-height:.98;color:#fff}
+.bigline .serif{color:var(--sun)}
+
+/* strategy */
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.q{padding:30px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);position:relative;overflow:hidden}
+.q b{font-family:var(--h);font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em;line-height:1.1;display:block}
+.q span{display:block;margin-top:12px;color:var(--ink2);font-size:16px}
+.q::before{content:attr(data-n);position:absolute;right:18px;top:6px;font-family:var(--h);font-weight:700;font-size:90px;color:#eef2f9;letter-spacing:-.05em;z-index:0}
+.q *{position:relative;z-index:1}
+@media(max-width:960px){.qs{grid-template-columns:1fr}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:44px 0 18px}
+.tabs button{padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:15px;transition:.2s}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nvv{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.nvv .card{min-height:250px}
+.nvv .card h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:var(--b);font-weight:500;margin-bottom:16px}
+.nvv .now h4{color:var(--mute)}.nvv .v2{background:var(--blue);color:#fff;border-color:var(--blue)}.nvv .v2 h4{color:#cfe1ff}
+.nvv ul{list-style:none;display:grid;gap:10px}
+.nvv li{padding-left:24px;position:relative;font-size:17px;line-height:1.4}
+.nvv .now li::before{content:"×";position:absolute;left:0;color:#c0392b;font-weight:600}
+.nvv .v2 li::before{content:"→";position:absolute;left:0;color:var(--sun)}
+.nvv .v2 .big{font-family:var(--h);font-size:24px;letter-spacing:-.02em;line-height:1.2;margin-bottom:18px;display:block}
+@media(max-width:760px){.nvv{grid-template-columns:1fr}}
+.aud{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;margin-top:18px}
+.aud .pick{display:flex;flex-direction:column;gap:10px}
+.aud .pick button{text-align:left;padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--paper);transition:.2s}
+.aud .pick button b{display:block;font-family:var(--h);font-size:26px;letter-spacing:-.03em}
+.aud .pick button span{font-size:14px;color:var(--mute)}
+.aud .pick button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.aud .out{padding:30px;border-radius:var(--r);background:var(--ink);color:#fff}
+.aud .out h4{font-family:var(--h);font-size:26px;letter-spacing:-.03em;margin-bottom:12px}
+.aud .out p{color:#c8cfdf;font-size:16px}
+.aud .out ul{margin-top:16px;list-style:none;display:grid;gap:8px;font-size:15px;color:#e5e9f3}
+.aud .out li::before{content:"● ";color:var(--sun)}
+@media(max-width:760px){.aud{grid-template-columns:1fr}}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{padding:8px 14px;border-radius:99px;background:var(--sky);color:var(--navy);font-size:15px}
+@media(max-width:760px){.vals{grid-template-columns:1fr}}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:18px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.phase{padding:26px;background:var(--paper);border-right:1px solid var(--line)}
+.phase:last-child{border-right:0}
+.phase small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:500}
+.phase b{display:block;font-family:var(--h);font-size:21px;letter-spacing:-.02em;margin:8px 0}
+.phase p{font-size:15px;color:var(--ink2)}
+@media(max-width:860px){.phases{grid-template-columns:1fr}.phase{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* figure */
+figure{margin:0}
+.fig{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--paper);cursor:zoom-in}
+.fig img{width:100%}
+figcaption{font-size:14px;color:var(--mute);margin-top:12px}
+.dark figcaption{color:#8ea2d1}
+.dark .fig{border-color:#1b3a7d}
+
+/* 11fs */
+.pulse{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:50px}
+.pulse .card b{font-family:var(--h);font-size:56px;letter-spacing:-.045em;line-height:1;display:block;color:var(--blue)}
+.pulse .card span{color:var(--ink2);font-size:16px;display:block;margin-top:8px}
+.flowmap{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.flowmap div{padding:18px;border-radius:16px;background:var(--paper);border:1px dashed #c8d3e8;font-size:15px}
+.flowmap div b{display:block;font-family:var(--h);font-size:18px;letter-spacing:-.02em;margin-bottom:4px}
+@media(max-width:860px){.pulse{grid-template-columns:1fr}.flowmap{grid-template-columns:1fr 1fr}}
+
+/* magnific lab */
+.lab-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:50px}
+.stage{position:relative;border-radius:var(--r);background:radial-gradient(circle at 50% 40%,#ffffff 0%,#e8efff 55%,#d4e3ff 100%);min-height:440px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
+.stage img{width:min(62%,300px);filter:drop-shadow(0 30px 30px rgba(6,26,68,.25));transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.stage .float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(-2deg)}}
+.stage .pfile{position:absolute;left:16px;bottom:16px;right:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#4d5b78;background:rgba(255,255,255,.8);padding:8px 12px;border-radius:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.console{border-radius:var(--r);background:#0b1220;color:#e6ebf5;padding:26px;display:flex;flex-direction:column}
+.console .lab{color:#7d88a3}
+.prompt{margin:14px 0 22px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px;line-height:1.45;min-height:80px;color:#fff}
+.prompt::before{content:"› ";color:var(--sun)}
+.prompt .cur{display:inline-block;width:9px;height:20px;background:var(--sun);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.pchips button{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 7px;border-radius:99px;background:#162036;border:1px solid #243150;font-size:14px;color:#cdd5e6;transition:.2s}
+.pchips button img{width:26px;height:26px;object-fit:contain}
+.pchips button.on{background:#fff;color:var(--ink);border-color:#fff}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px;counter-reset:s}
+.steps div{padding:20px;border-radius:16px;background:var(--paper);border:1px solid var(--line);font-size:15px;color:var(--ink2);counter-increment:s}
+.steps div::before{content:counter(s,decimal-leading-zero);display:block;font-family:var(--h);font-weight:700;color:var(--blue);font-size:14px;margin-bottom:8px}
+.steps b{display:block;color:var(--ink);font-family:var(--h);font-size:18px;letter-spacing:-.02em;margin-bottom:4px}
+@media(max-width:960px){.lab-wrap{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+
+/* features gallery */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 28px 20px;margin:50px -28px 0;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 min(860px,86vw);scroll-snap-align:center}
+.gal .fig{border:0;border-radius:24px}
+.galnav{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.galnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:18px}
+
+/* phone explorer */
+.phonex{display:grid;grid-template-columns:1fr 380px;gap:60px;align-items:center;margin-top:60px}
+.ptabs{display:flex;flex-direction:column;gap:8px}
+.ptabs button{text-align:left;padding:20px 22px;border-radius:18px;border:1px solid var(--line);background:var(--paper);transition:.25s}
+.ptabs button b{display:block;font-family:var(--h);font-size:21px;letter-spacing:-.02em}
+.ptabs button span{display:block;font-size:15px;color:var(--ink2);max-height:0;overflow:hidden;transition:max-height .45s ease,margin .3s;line-height:1.45}
+.ptabs button.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.ptabs button.on span{max-height:160px;margin-top:8px}
+.phone{position:relative;width:340px;max-width:100%;aspect-ratio:390/844;margin:0 auto;border-radius:48px;background:#0b1220;padding:10px;box-shadow:0 50px 90px -30px rgba(6,26,68,.5)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#fff}
+.phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.03);transition:opacity .5s,transform .7s}
+.phone .scr img.on{opacity:1;transform:none}
+@media(max-width:960px){.phonex{grid-template-columns:1fr}.phone{order:-1}}
+.shipped{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:60px}
+.shipped .card b{display:block;font-family:var(--h);font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.shipped .card p{font-size:15px;color:var(--ink2)}
+@media(max-width:860px){.shipped{grid-template-columns:1fr}}
+
+/* clara */
+.clara{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;margin-top:40px}
+.clara .pic{border-radius:var(--r);background:radial-gradient(circle at 50% 35%,#2a6be0,#0a2763 70%);aspect-ratio:1;overflow:hidden}
+.clara .pic img{width:100%;height:100%;object-fit:cover}
+.bubble{display:inline-block;padding:12px 16px;border-radius:18px 18px 18px 4px;background:#13306f;color:#fff;font-size:16px;margin:6px 0}
+.bubble.me{background:var(--sun);color:var(--ink);border-radius:18px 18px 4px 18px;align-self:flex-end}
+.chat{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.chat .bubble{max-width:85%}
+@media(max-width:860px){.clara{grid-template-columns:1fr}}
+
+/* web */
+.web{display:grid;grid-template-columns:1.3fr .7fr;gap:18px;margin-top:50px;align-items:start}
+.web .stack{display:grid;gap:18px}
+.browser{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 30px 60px -30px rgba(6,26,68,.3);cursor:zoom-in}
+.browser .chrome{display:flex;gap:6px;padding:10px 14px;background:#eef1f6;border-bottom:1px solid var(--line)}
+.browser .chrome i{width:10px;height:10px;border-radius:50%;background:#d3d8e2}
+@media(max-width:860px){.web{grid-template-columns:1fr}}
+
+/* lead */
+.lead-tabs{display:flex;gap:8px;margin:40px 0 18px;flex-wrap:wrap}
+.lead-tabs button{padding:12px 18px;border-radius:99px;border:1px solid #1b3a7d;color:#c6d2ee;font-size:15px}
+.lead-tabs button.on{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lead-grid div{padding:20px 22px;border-radius:16px;background:#0b2560;border:1px solid #1b3a7d;color:#e9eefb;font-size:17px;line-height:1.4;animation:pop .45s both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.lead-grid div small{display:block;color:#8ea2d1;font-size:13px;margin-top:6px}
+@media(max-width:760px){.lead-grid{grid-template-columns:1fr}}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.how div{padding:24px;border-radius:18px;background:#0b2560;border:1px solid #1b3a7d}
+.how b{display:block;font-family:var(--h);font-size:21px;letter-spacing:-.02em;color:#fff;margin-bottom:8px}
+.how p{font-size:15px}
+@media(max-width:860px){.how{grid-template-columns:1fr}}
+
+/* timeline */
+.tl{margin-top:50px;position:relative;display:grid;gap:0}
+.tl::before{content:"";position:absolute;left:118px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl .row{display:grid;grid-template-columns:100px 1fr;gap:40px;padding:16px 0;position:relative}
+.tl .row::after{content:"";position:absolute;left:112px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--blue)}
+.tl .row.hot::after{background:var(--sun);border-color:var(--sun)}
+.tl time{font-family:var(--h);font-weight:700;letter-spacing:-.02em;font-size:15px;color:var(--mute);padding-top:2px;text-align:right}
+.tl b{display:block;font-family:var(--h);font-size:20px;letter-spacing:-.02em}
+.tl p{font-size:16px;color:var(--ink2)}
+@media(max-width:600px){.tl::before{left:8px}.tl .row{grid-template-columns:1fr;gap:4px;padding-left:34px}.tl .row::after{left:2px}.tl time{text-align:left}}
+
+/* impact */
+.watch{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:50px}
+.watch .card{padding:22px}
+.watch .card .arrow{font-family:var(--h);font-size:34px;line-height:1;color:var(--leaf)}
+.watch .card .arrow.down{color:var(--blue)}
+.watch .card b{display:block;font-family:var(--h);font-size:19px;letter-spacing:-.02em;margin:12px 0 6px;line-height:1.15}
+.watch .card p{font-size:14px;color:var(--ink2);line-height:1.45}
+.watch .card .from{display:block;margin-top:12px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:1060px){.watch{grid-template-columns:1fr 1fr}}
+.award{display:grid;grid-template-columns:380px 1fr;gap:50px;align-items:center;margin-top:90px;padding:40px;border-radius:28px;background:linear-gradient(135deg,#061a44,#0b3a96);color:#fff}
+.award img{border-radius:18px;cursor:zoom-in}
+.award h3{font-size:clamp(30px,3.6vw,48px);margin:14px 0 16px}
+.award p{color:#c6d2ee}
+.award .lab{color:#ffd27a}
+@media(max-width:860px){.award{grid-template-columns:1fr;padding:24px}}
+.pending{margin-top:18px;display:flex;gap:16px;align-items:center;padding:22px 26px;border-radius:var(--r);border:1px dashed #b8c6e2;background:#fbfcff}
+.pending i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--sky);display:grid;place-items:center;flex:none;font-size:20px}
+.pending p{font-size:16px;color:var(--ink2)}
+
+/* credits */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+.person{padding:20px;border-radius:18px;background:var(--paper);border:1px solid var(--line);display:flex;gap:14px;align-items:center}
+.person .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--h);font-weight:700;font-size:15px;color:#fff;background:var(--blue)}
+.person b{display:block;font-family:var(--h);font-size:17px;letter-spacing:-.02em;line-height:1.2}
+.person span{font-size:13px;color:var(--mute);line-height:1.35;display:block;margin-top:2px}
+.person.lead{grid-column:span 2;background:var(--ink);color:#fff;border-color:var(--ink)}
+.person.lead span{color:#b9c2d6}
+.person.lead .av{background:var(--sun);color:var(--ink)}
+@media(max-width:960px){.team{grid-template-columns:1fr 1fr}.person.lead{grid-column:span 2}}
+@media(max-width:560px){.team{grid-template-columns:1fr}.person.lead{grid-column:auto}}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:99px;background:var(--ink);color:#fff;font-size:15px;text-decoration:none;transition:.2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.lessons .card b{display:block;font-family:var(--h);font-size:22px;letter-spacing:-.02em;margin-bottom:10px;line-height:1.15}
+.lessons .card p{font-size:16px;color:var(--ink2)}
+@media(max-width:860px){.lessons{grid-template-columns:1fr}}
+.next{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.next span{padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:15px}
+footer{padding:80px 0 60px;background:var(--ink);color:#c8cfdf}
+footer h2{color:#fff;font-size:clamp(36px,5vw,64px)}
+footer a.link{color:#fff;text-underline-offset:4px}
+.srcs{margin-top:50px;font-size:13px;color:#8590a8;line-height:1.7}
+.srcs a{color:#aab3c7}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;font-size:14px;z-index:90;transition:.35s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.lb{position:fixed;inset:0;z-index:95;background:rgba(5,10,22,.92);display:none;align-items:center;justify-content:center;padding:4vw;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-height:92vh;max-width:96vw;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header class="bar" id="bar">
+  <a class="me" href="https://madebydammy.xyz">Dammy<span>.</span></a>
+  <nav class="chap" id="chap">
+    <a href="#before">Before</a><a href="#data">The data</a><a href="#strategy">Strategy</a><a href="#research">Research</a><a href="#craft">Craft</a><a href="#product">The app</a><a href="#lead">Leading</a><a href="#impact">Impact</a><a href="#credits">Credits</a>
+  </nav>
+  <button class="share" data-share>Share</button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="bgimg" role="img" aria-label="The new Credit Direct app on a phone, floating above clouds"></div>
+  <div class="wrap">
+    <div class="lab">Case study · Credit Direct · Mobile and web · Live November 2026</div>
+    <h1>Credit Direct, rebuilt <span class="serif">from the ground up.</span></h1>
+    <p class="lede">How a lender's app went from a place people passed through to a place they keep their money. I led the design of the new Credit Direct app and website, from the first honest audit to launch day.</p>
+    <a class="ribbon" href="#award"><i>★</i>2026 Divisional Star Award, Product Management</a>
+    <div class="meta">
+      <div><small>My role</small><b>Product Design Lead, mobile and web</b></div>
+      <div><small>Timeline</small><b>Dec 2025 to Nov 2026</b></div>
+      <div><small>Platforms</small><b>iOS, Android and web</b></div>
+      <div><small>Design team</small><b>4 designers, 7 partners in product and engineering</b></div>
+    </div>
+  </div>
+  <div class="scrollcue">Scroll ↓</div>
+</section>
+
+<!-- GLANCE -->
+<section id="glance" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="lab">The short version</div>
+      <h2 style="margin-top:18px;max-width:980px">People signed up, got verified, <span class="serif">and then left.</span></h2>
+    </div>
+    <div class="glance">
+      <div class="card reveal"><h4>The problem</h4><p>Credit Direct's first app got downloads fast. But most people who passed identity checks never moved a single naira. They used it for small things, then moved their money out.</p></div>
+      <div class="card reveal"><h4>What I did</h4><p>Audited the app with fresh eyes, wrote the product design strategy, set up the design system and how design works with product and engineering, designed the new app and website, and built the AI pipeline behind every visual in it.</p></div>
+      <div class="card reveal"><h4>What shipped</h4><p>A new Credit Direct app and website, live in November 2026. Guided onboarding, a first win right after verification, clearer money movement, CLARA built in, and a visual language that finally feels like a brand.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b data-count="1029">1,029</b><span>customers in our satisfaction survey</span></div>
+      <div class="stat reveal"><b>1 in 7</b><span>verified customers had ever made a transaction</span></div>
+      <div class="stat reveal"><b data-count="37.7" data-dec="1" data-suf="%">37.7%</b><span>of surveyed sign-ups had never used the app</span></div>
+      <div class="stat reveal"><b>500K+</b><span>downloads before the rebuild, so the stakes were real</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 BEFORE -->
+<section id="before">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <div class="chapno"><em>01</em><span class="lab">The old app</span></div>
+        <h2>It worked. <span class="serif">People just didn't trust it.</span></h2>
+        <p class="lede" style="margin-top:28px">Credit Direct has lent money to Nigerians for close to 20 years. In 2025 it launched its first app for everyday money: a wallet, bills, savings and loan management. Downloads came quickly.</p>
+        <p style="margin-top:20px;color:var(--ink2)">Before I redesigned anything, I used the app the way a customer would. First as a brand new user, then as a returning one. I wrote down every moment I hesitated, every word I didn't understand and every screen that made me wait. That became our Fresh Eyes Audit, and it set the agenda for everything after it.</p>
+        <p style="margin-top:16px;color:var(--ink2)">Drag the handle to compare the old home screen with the new one.</p>
+      </div>
+      <div class="reveal">
+        <div class="ba" id="ba">
+          <img src="/credit-direct/img/old-dash.webp" alt="The old Credit Direct home screen: a pale blue wallet card, four small shortcuts and a transaction list">
+          <img class="after" src="/credit-direct/img/new-dash.webp" alt="The new Credit Direct home screen: a bold blue header with 3D artwork, balance with interest earned, transfer button, tasks and top bills">
+          <div class="knob"></div>
+          <span class="tag l">Before</span><span class="tag r">After</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare the old and new home screens">
+        </div>
+        <p class="cap">Old home screen (left) and the new one (right)</p>
+      </div>
+    </div>
+
+    <div class="pains reveal" id="pains">
+      <div class="plist" role="tablist" aria-label="Problems found in the audit"></div>
+      <div class="pview">
+        <div class="img" data-zoom><img id="pimg" src="/credit-direct/img/a-slow.webp" alt=""></div>
+        <div class="txt"><h4 id="ptitle"></h4><p id="pbody"></p></div>
+      </div>
+    </div>
+
+    <div class="quoteband reveal">“The app is very dull, not delightful, and very, very slow. Everything loads for too long.”<small>From my Fresh Eyes Audit, the first of three major pain points</small></div>
+  </div>
+</section>
+
+<!-- 02 DATA -->
+<section class="dark" id="data">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="chapno"><em>02</em><span class="lab">What the numbers said</span></div>
+      <h2 style="color:#fff">Verified, <span class="serif" style="color:var(--sun)">but not ready.</span></h2>
+      <p class="lede" style="margin-top:28px">Opinions start conversations. Data ends them. Together with product, I pulled together funnel analytics, transaction behaviour, support complaints and a phone survey of 1,029 customers. The picture was clear, and it wasn't what most people expected.</p>
+    </div>
+    <div class="funnel reveal" id="funnel">
+      <div class="fbox">
+        <div class="lab">Onboarding is not activation</div>
+        <div class="frow"><div class="top"><b>Signed up</b><span>People are willing to start</span></div><div class="track"><div class="fill" data-w="100">Strong</div></div></div>
+        <div class="frow"><div class="top"><b>Finished identity checks</b><span>150,000+ dropped before a wallet was created</span></div><div class="track"><div class="fill" data-w="62">KYC friction</div></div></div>
+        <div class="frow"><div class="top"><b>Made a first transaction</b><span>The biggest leak in the funnel</span></div><div class="track"><div class="fill warn" data-w="14.3">1 in 7</div></div></div>
+        <p class="fnote">Bar lengths show the shape of the funnel, not exact volumes. Source: internal funnel analytics and the 1,029-person survey, early 2026.</p>
+      </div>
+      <div class="fbox gauge">
+        <div class="lab">Habit, or the lack of it</div>
+        <div class="ring">
+          <svg viewBox="0 0 200 200" width="200" height="200"><circle cx="100" cy="100" r="84" fill="none" stroke="#112f73" stroke-width="18"/><circle id="band" cx="100" cy="100" r="84" fill="none" stroke="#2c5fbf" stroke-width="18" stroke-dasharray="0 528" stroke-dashoffset="0"/><circle id="arc" cx="100" cy="100" r="84" fill="none" stroke="#f6b53a" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 528"/></svg>
+          <b>~5%</b>
+        </div>
+        <p>Daily sessions as a share of monthly sessions. Healthy consumer fintech apps sit at 15 to 25%. Ours behaved like a one-off tool.</p>
+        <div class="legend"><span><i style="background:#f6b53a"></i>Credit Direct</span><span><i style="background:#2c5fbf"></i>Healthy range</span></div>
+      </div>
+    </div>
+    <div class="voices reveal">
+      <div class="voice"><q>I'm verified, but I'm not confident enough to move money.</q><span>Customers finished KYC and stopped. Nothing told them they were ready.</span></div>
+      <div class="voice"><q>I don't know where my money is or what will happen next.</q><span>Failed payments hurt less than not knowing. Uncertainty drove repeat complaints.</span></div>
+      <div class="voice"><q>I'll use this for small things, not serious money.</q><span>Airtime ruled. Electricity and TV, where failure feels costly, were barely touched.</span></div>
+      <div class="voice"><q>I'm already a customer. Why am I starting again?</q><span>Existing loan customers had to onboard from scratch, as if we'd never met.</span></div>
+      <div class="voice"><q>I come when I must, not because it helps me.</q><span>Big amounts, low frequency, money out fast. A pass-through, not a home.</span></div>
+    </div>
+    <p class="fnote" style="margin-top:12px">What customers told us, condensed from support trends, survey comments and funnel behaviour in our discovery work.</p>
+    <div class="bigline reveal">Our users were <span class="serif">tourists,</span><br>not residents.</div>
+    <p class="lede reveal" style="margin:34px auto 0;text-align:center">And here's the twist. Customers who did get going were happy. Most rated transfers easy or very easy, and very few complaints came from active users. The product wasn't failing the people who used it. It was losing them before they ever did. So this redesign had to be about <b style="color:#fff">confidence</b>, not features.</p>
+  </div>
+</section>
+
+<!-- 03 STRATEGY -->
+<section id="strategy">
+  <div class="wrap">
+    <div class="split reveal">
+      <div>
+        <div class="chapno"><em>03</em><span class="lab">The strategy</span></div>
+        <h2>From a payment tool <span class="serif">to a financial home.</span></h2>
+      </div>
+      <div>
+        <p class="lede" style="margin-top:10px">I wrote the product design strategy for the mobile app: what it should stand for before what it should look like. The vision was simple to say and hard to do: <b>standout, human-centred experiences across every credit and embedded-finance touchpoint.</b></p>
+        <p style="margin-top:18px;color:var(--ink2)">To keep a big team honest, I boiled it down to three questions. Every screen in the new app has to answer all three.</p>
+      </div>
+    </div>
+    <div class="qs">
+      <div class="q reveal" data-n="1"><b>What's happening?</b><span>Clear states for every action: initiated, processing, completed, reversed. No more guessing where the money is.</span></div>
+      <div class="q reveal" data-n="2"><b>What should I do next?</b><span>Tasks and prompts that move people from verified to doing something useful, at every stage.</span></div>
+      <div class="q reveal" data-n="3"><b>Can I trust this?</b><span>Honest copy, the full cost up front, and failures treated as real design moments, not edge cases.</span></div>
+    </div>
+
+    <div class="reveal">
+      <div class="tabs" id="nvvtabs"></div>
+      <div class="nvv">
+        <div class="card now"><h4>The old app</h4><ul id="nowlist"></ul></div>
+        <div class="card v2"><h4>The new app</h4><span class="big" id="v2big"></span><ul id="v2list"></ul></div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:80px">
+      <div class="lab">Who we designed for</div>
+      <h3 style="margin-top:12px;max-width:760px">Two audiences who want very different things from credit.</h3>
+      <div class="aud">
+        <div class="pick" id="audpick">
+          <button class="on" data-a="0"><b>21 to 35</b><span>The demography of the future</span></button>
+          <button data-a="1"><b>36 to 50</b><span>Today's earners and borrowers</span></button>
+        </div>
+        <div class="out" id="audout"></div>
+      </div>
+    </div>
+
+    <div class="vals reveal" style="margin-top:18px">
+      <div class="card"><div class="lab">Design values</div><div class="chips"><span class="chip">Simplicity</span><span class="chip">Taste</span><span class="chip">Modern relevance</span><span class="chip">Market leadership</span></div></div>
+      <div class="card"><div class="lab">UX values</div><div class="chips"><span class="chip">Seamless</span><span class="chip">Exciting</span><span class="chip">Usable</span><span class="chip">Accessible</span></div><p style="margin-top:14px;font-size:15px;color:var(--ink2)">North stars we benchmarked against: Klarna, Affirm and OnePay.</p></div>
+    </div>
+
+    <div class="reveal" style="margin-top:80px">
+      <div class="lab">How we'd ship it</div>
+      <h3 style="margin-top:12px">Not one big bang. Three careful steps.</h3>
+      <div class="phases">
+        <div class="phase"><small>Phase 1</small><b>Internal and controlled beta</b><p>Test guided onboarding, progressive KYC and failure handling with selected customers, including people stuck at the lowest account tiers.</p></div>
+        <div class="phase"><small>Phase 2</small><b>Bring existing customers over</b><p>Move current users with their loans, balances and history intact, and stop asking known customers to verify again.</p></div>
+        <div class="phase"><small>Phase 3</small><b>Public rollout</b><p>Lead with trust, clarity and ease, and lean on in-product discovery more than loud campaigns.</p></div>
+      </div>
+      <figure style="margin-top:18px"><div class="fig" data-zoom><img src="/credit-direct/img/deck.webp" alt="Overview of the Product Strategy x Mobile App Audit deck, with sections on data analysis, customer lifecycle, go-to-market and technical readiness" loading="lazy"></div><figcaption>The Product Strategy x Mobile App Audit deck: data, insights, the new app's features, customer lifecycle, go-to-market and the platform changes engineering needed to support it.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 04 RESEARCH -->
+<section class="sky" id="research">
+  <div class="wrap">
+    <div class="split reveal">
+      <div>
+        <div class="chapno"><em>04</em><span class="lab">Research</span></div>
+        <h2>Learning from the best, <span class="serif">without guessing.</span></h2>
+      </div>
+      <div>
+        <p class="lede" style="margin-top:10px">Nigerian fintech moves fast, and guessing is expensive. So one of my first moves was to get <b>11:FS Pulse</b> for the design team.</p>
+        <p style="margin-top:18px;color:var(--ink2)">Pulse is a library of real, logged-in journeys from banks and fintechs around the world, recorded screen by screen. It let us study how the best products handle onboarding, transfers, savings, lending and failure before we drew anything. The flows and screens we studied there shaped design decisions across the whole app.</p>
+      </div>
+    </div>
+    <div class="pulse">
+      <div class="card reveal"><b>24,000+</b><span>user experiences in the Pulse library, according to 11:FS</span></div>
+      <div class="card reveal"><b>900+</b><span>financial brands covered, behind their paywalls and logins</span></div>
+    </div>
+    <div class="flowmap reveal">
+      <div><b>Onboarding</b>How others make identity checks feel like progress, not a wall</div>
+      <div><b>Money movement</b>Status, receipts and reassurance when a transfer is slow</div>
+      <div><b>Savings and yield</b>How to explain returns honestly and make goals feel real</div>
+      <div><b>Lending</b>Offers, full costs and repayment views people actually understand</div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 CRAFT -->
+<section id="craft">
+  <div class="wrap">
+    <div class="split reveal">
+      <div>
+        <div class="chapno"><em>05</em><span class="lab">Visual language and craft</span></div>
+        <h2>From dull <span class="serif">to unmistakable.</span></h2>
+      </div>
+      <div>
+        <p class="lede" style="margin-top:10px">The audit called the old app dull. The fix wasn't more colour for its own sake. It was a language: vibrant, expressive imagery that still feels calm, so people trust it with serious money.</p>
+        <p style="margin-top:18px;color:var(--ink2)">I defined the colour system and type that became the foundations of the new design system, then set the guard rails for using them. Praise Alabi and I built the system together, with Martha Adeleke on parts of it. The shape language came straight from the brand: the asterisk, the bloom, the arrow, the leaf and the sprout, rendered as soft, tactile 3D objects.</p>
+      </div>
+    </div>
+    <figure class="reveal" style="margin-top:50px"><div class="fig" data-zoom><img src="/credit-direct/img/lab-new.webp" alt="Asset set exploration: yellow bloom, green arrow, orange dome, blue asterisk, dark leaf and green sprout above six app screens using them" loading="lazy"></div><figcaption>The Design Lab: testing each asset family across sign-in, onboarding, home, Yield and Loans before anything shipped.</figcaption></figure>
+
+    <div class="reveal" style="margin-top:100px">
+      <div class="lab">Made with Magnific</div>
+      <h3 style="margin-top:12px;max-width:820px">Every visual asset in the app was made in Magnific, and art-directed one plain sentence at a time.</h3>
+      <p style="margin-top:16px;color:var(--ink2);max-width:780px">Instead of briefing an illustration studio and waiting weeks, I set up an AI workflow for creating in-app assets. I designed the shape, generated a base in Magnific, then directed it like I would direct an illustrator, in plain words, until it fit the family. The file names in Figma still carry the prompts. Pick one to see what it did.</p>
+    </div>
+    <div class="lab-wrap reveal" id="mag">
+      <div class="stage"><img id="magimg" class="float" src="/credit-direct/img/mag-m3-reduce-shine.webp" alt=""><div class="pfile" id="magfile"></div></div>
+      <div class="console">
+        <div class="lab">Prompt</div>
+        <div class="prompt" id="magp"></div>
+        <div class="lab" style="margin-bottom:10px">From the asset library</div>
+        <div class="pchips" id="magchips"></div>
+      </div>
+    </div>
+    <div class="steps reveal">
+      <div><b>Shape first</b>Every asset starts from the brand's own shapes, so the set stays one family.</div>
+      <div><b>Generate a base</b>A first render in Magnific from the shape and a style reference.</div>
+      <div><b>Direct in words</b>"Soft matte texture." "More depth." "Shouldn't cave in." "Reduce the shine."</div>
+      <div><b>Keep it consistent</b>Characters like CLARA are recreated from one reference, so she looks like herself everywhere.</div>
+      <div><b>Upscale and place</b>Sharpened for every screen size, then dropped into the system and tested on real screens.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 PRODUCT -->
+<section class="sky" id="product">
+  <div class="wrap">
+    <div class="split reveal">
+      <div>
+        <div class="chapno"><em>06</em><span class="lab">The new app</span></div>
+        <h2>Same company. <span class="serif">A completely new feeling.</span></h2>
+      </div>
+      <div>
+        <p class="lede" style="margin-top:10px">The new app went live in November 2026 with a simple promise in the store listing: rebuilt from the ground up, with a modern design and faster performance.</p>
+        <p style="margin-top:18px;color:var(--ink2)">These are the store visuals that introduced it, built from the same assets and the same design system as the app.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="gal" id="gal">
+      <figure><div class="fig" data-zoom><img src="/credit-direct/img/f-allinone.webp" alt="All your financial needs in one place" loading="lazy"></div></figure>
+      <figure><div class="fig" data-zoom><img src="/credit-direct/img/f-bills.webp" alt="Free bank transfers. Instant bill payments." loading="lazy"></div></figure>
+      <figure><div class="fig" data-zoom><img src="/credit-direct/img/f-yield.webp" alt="Put your wealth growth on autopilot, with Yield" loading="lazy"></div></figure>
+      <figure><div class="fig" data-zoom><img src="/credit-direct/img/f-loans.webp" alt="Cash on demand, up to 5 million naira" loading="lazy"></div></figure>
+      <figure><div class="fig" data-zoom><img src="/credit-direct/img/f-more.webp" alt="Expand your power in the More tab" loading="lazy"></div></figure>
+      <figure><div class="fig" data-zoom><img src="/credit-direct/img/f-widget.webp" alt="Glance and go with the new app widget" loading="lazy"></div></figure>
+      <figure><div class="fig" data-zoom><img src="/credit-direct/img/f-security.webp" alt="Bank-grade security and 24/7 AI support, trusted by 500,000+ Nigerians" loading="lazy"></div></figure>
+    </div>
+    <div class="galnav"><button data-g="-1" aria-label="Previous">←</button><button data-g="1" aria-label="Next">→</button></div>
+
+    <div class="phonex reveal">
+      <div>
+        <div class="lab">How the insights became screens</div>
+        <h3 style="margin:12px 0 26px">Tap a moment to see it.</h3>
+        <div class="ptabs" id="ptabs"></div>
+      </div>
+      <div class="phone"><div class="scr" id="pscr"></div></div>
+    </div>
+
+    <div class="shipped reveal">
+      <div class="card"><b>CLARA can do, not just answer</b><p>Customers can set up an investment plan by talking to CLARA, instead of tapping through screen after screen.</p></div>
+      <div class="card"><b>Bank Monitor</b><p>Check how a receiving bank is performing before you send money, so you can decide to send now or wait.</p></div>
+      <div class="card"><b>Sign up with your face</b><p>Lost the phone number on your BVN? Verify with your BVN and a face check instead of being locked out.</p></div>
+      <div class="card"><b>A wallet that earns</b><p>Everyday spending money earns interest daily, with scheduled payments and reminders built in.</p></div>
+      <div class="card"><b>Yield for real life</b><p>Flex, Fixed, Target and Gift a Yield, all managed from one dashboard.</p></div>
+      <div class="card"><b>Loans with no surprises</b><p>See the full repayment and every cost before you commit, then track it all in one place.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLARA + WEB -->
+<section id="clara-web">
+  <div class="wrap">
+    <div class="clara reveal">
+      <div class="pic" data-zoom><img src="/credit-direct/img/clara.webp" alt="CLARA, Credit Direct's AI assistant, as a smiling 3D character" loading="lazy"></div>
+      <div>
+        <div class="lab">Meet CLARA</div>
+        <h3 style="margin-top:12px">Giving an AI assistant a face, a voice and a job.</h3>
+        <p style="margin-top:16px;color:var(--ink2)">Bringing CLARA into the app was one of my solo goals. She shows up where people get stuck: beside the BVN field to explain why we ask for it, in stories after sign-up, and now as a way to actually get things done.</p>
+        <div class="lab" style="margin-top:22px">An example conversation</div><div class="chat" style="margin-top:6px">
+          <span class="bubble me">How much interest did I earn this month?</span>
+          <span class="bubble">You've earned ₦20,000 on your Lifestyle balance so far. Want to put some of it in a Yield?</span>
+          <span class="bubble me">Yes, start a Target Yield for school fees</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:120px">
+      <div class="lab">The web, too</div>
+      <h3 style="margin-top:12px;max-width:820px">One system across two surfaces: the app and creditdirect.ng.</h3>
+      <p style="margin-top:16px;color:var(--ink2);max-width:780px">I led design for the web as well as mobile. The website now speaks the same language as the app, with the same assets, the same tone and the same way of explaining money, so people meet one brand wherever they find it.</p>
+    </div>
+    <div class="web reveal">
+      <div class="browser" data-zoom><div class="chrome"><i></i><i></i><i></i></div><img src="/credit-direct/img/w-hero.webp" alt="Website hero: Borrow smart. Pay later. Grow more." loading="lazy"></div>
+      <div class="stack">
+        <div class="browser" data-zoom><div class="chrome"><i></i><i></i><i></i></div><img src="/credit-direct/img/w-clara.webp" alt="Website section introducing CLARA" loading="lazy"></div>
+        <div class="browser" data-zoom><div class="chrome"><i></i><i></i><i></i></div><img src="/credit-direct/img/w-products.webp" alt="Website products grid: loans, buy now pay later, Yield, bills, micro-insurance and CLARA" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 LEAD -->
+<section class="dark" id="lead">
+  <div class="wrap">
+    <div class="split reveal">
+      <div>
+        <div class="chapno"><em>07</em><span class="lab">How I led it</span></div>
+        <h2 style="color:#fff">Hands on the pixels. <span class="serif" style="color:var(--sun)">Eyes on the system.</span></h2>
+      </div>
+      <div>
+        <p class="lede" style="margin-top:10px">I led design for this project end to end, on mobile and web. That meant two jobs at once: designing the hardest flows myself, and building the way a growing team designs, reviews and hands off.</p>
+        <p style="margin-top:18px">Here's my first quarter, straight from the OKR I wrote. Some work was shared with the team, some I drove, and some I owned alone.</p>
+      </div>
+    </div>
+    <div class="lead-tabs" id="leadtabs"></div>
+    <div class="lead-grid" id="leadgrid"></div>
+    <div class="how reveal">
+      <div><b>Workflows, not heroics</b><p>I designed how design works with product, and how design works with engineering, so decisions and handoffs stopped living in people's heads.</p></div>
+      <div><b>Mental models before screens</b><p>Saving in Flex should feel like saving in Fixed. I defined the mental models for flows across the app so the whole thing feels like one product.</p></div>
+      <div><b>Words are design</b><p>I set the tone and texture of the UX copy, because "quick returns" next to a yearly rate is a trust problem, not a typo.</p></div>
+    </div>
+    <figure class="reveal" style="margin-top:40px"><div class="fig" data-zoom><img src="/credit-direct/img/okr.webp" alt="OKR slide: what was done in Q1 and what would be done in Q2, split into shared, driving and solo work" loading="lazy"></div><figcaption>My Q1 and Q2 plan, as presented. Q2 picks up dark mode, surveys and feedback loops at launch, churn and retention tracking, and growth strategy for Yield, Loans and banking products.</figcaption></figure>
+  </div>
+</section>
+
+<!-- 08 LAUNCH + IMPACT -->
+<section id="impact">
+  <div class="wrap">
+    <div class="split reveal">
+      <div>
+        <div class="chapno"><em>08</em><span class="lab">Launch and impact</span></div>
+        <h2>Live. <span class="serif">And early days, on purpose.</span></h2>
+      </div>
+      <div>
+        <p class="lede" style="margin-top:10px">The new app went live on the App Store and Google Play in November 2026. In December, Credit Direct's CPO and CTO walked customers through it live on YouTube, and the press picked it up.</p>
+      </div>
+    </div>
+    <div class="tl reveal">
+      <div class="row"><time>Dec 2025</time><div><b>The Fresh Eyes Audit</b><p>Hands-on review of the old app as a new and returning user. Three big pain points, three quick wins, one big idea.</p></div></div>
+      <div class="row"><time>Q1 2026</time><div><b>Strategy and foundations</b><p>Product design strategy, data deep dive, colour and type, design system guard rails, team workflows, 11:FS Pulse and the AI asset workflow.</p></div></div>
+      <div class="row"><time>Q2 2026</time><div><b>Designing the new app</b><p>Guided onboarding, the new home, Yield, Loans, CLARA, the More tab and dark mode explorations, alongside design system rollout with engineering.</p></div></div>
+      <div class="row"><time>H2 2026</time><div><b>Web, testing and launch assets</b><p>The new website, user testing, App Store and Play Store visuals, and design QA with mobile and web engineers.</p></div></div>
+      <div class="row hot"><time>Nov 2026</time><div><b>Live in the stores</b><p>"Rebuilt from the ground up with a modern design and faster performance."</p></div></div>
+      <div class="row"><time>8 Dec</time><div><b>Decoded, live on YouTube</b><p>The CPO and CTO took customers through the new app feature by feature.</p></div></div>
+      <div class="row hot"><time>11 Dec</time><div><b>2026 Divisional Star Award</b><p>Presented to me by Credit Direct for my work this year.</p></div></div>
+    </div>
+
+    <div class="reveal" style="margin-top:100px">
+      <div class="lab">What we're measuring</div>
+      <h3 style="margin-top:12px;max-width:820px">The app has been live for weeks, not months. So instead of rushing numbers, here's what we set out to move and how we'll know.</h3>
+    </div>
+    <div class="watch reveal">
+      <div class="card"><div class="arrow">↑</div><b>Activation</b><p>More people going from sign-up to a first transaction, helped by guided onboarding and the first-win moment.</p><span class="from">Starting point: 1 in 7</span></div>
+      <div class="card"><div class="arrow">↑</div><b>Habit</b><p>Daily use as a share of monthly use, moving toward the 15 to 25% range of healthy fintech apps.</p><span class="from">Starting point: ~5%</span></div>
+      <div class="card"><div class="arrow">↑</div><b>Money that stays</b><p>More customers holding balances in the wallet and in Yield, instead of moving money straight out.</p><span class="from">Was a pass-through</span></div>
+      <div class="card"><div class="arrow">↑</div><b>Tier progression</b><p>Fewer customers stuck at the lowest account tiers, because KYC now reads as progress.</p><span class="from">Tier 0 and 1 backlog</span></div>
+      <div class="card"><div class="arrow down">↓</div><b>Support load</b><p>Fewer onboarding, KYC and "where is my money" tickets, because the app explains itself.</p><span class="from">Repeat complaints</span></div>
+    </div>
+    <div class="pending reveal"><i>✦</i><p><b>User testing:</b> customers who tested the new app before launch responded really well. The full write-up is coming soon and will be linked here. I'll update this page in November 2027 with a year of real data.</p></div>
+
+    <div class="award reveal" id="award">
+      <img src="/credit-direct/img/award.webp" alt="Glass award reading 2026 Divisional Star Award, Product Management, presented to Olayiwola Damilola" data-zoomimg loading="lazy">
+      <div>
+        <div class="lab">11 December 2026</div>
+        <h3>2026 Divisional Star Award, Product Management</h3>
+        <p>Presented to me by Credit Direct "for exceptional performance, dedication and significant contribution to the goals of Product Management throughout the year."</p>
+        <p style="margin-top:14px">It has my name on it, but it belongs to everyone below.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 CREDITS -->
+<section class="sky" id="credits">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="chapno"><em>09</em><span class="lab">Credits</span></div>
+      <h2>Nobody ships an app <span class="serif">alone.</span></h2>
+      <p class="lede" style="margin-top:24px">The new Credit Direct app exists because these people argued, built, reviewed and cared. Thank you.</p>
+    </div>
+    <div class="lab reveal" style="margin-top:44px">Design</div>
+    <div class="team reveal" id="team-design" style="margin-top:14px"></div>
+    <div class="lab reveal" style="margin-top:34px">Input and valuable feedback</div>
+    <div class="team reveal" id="team-partners" style="margin-top:14px"></div>
+    <div class="reveal" style="margin-top:30px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" data-copytags>Copy the team list for LinkedIn</button>
+      <a class="btn ghost" href="https://apps.apple.com/ng/app/credit-direct-mobile/id6505102415" target="_blank" rel="noopener">App Store</a>
+      <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.creditdirectmobile.ng.cdlMobileApp" target="_blank" rel="noopener">Google Play</a>
+    </div>
+
+    <div class="reveal" style="margin-top:110px">
+      <div class="lab">What I'm taking with me</div>
+      <div class="lessons">
+        <div class="card"><b>Find the real leak before you redesign the bucket.</b><p>Everyone assumed the app needed more features. The data said people never got far enough to use the ones we had.</p></div>
+        <div class="card"><b>Trust is a design material.</b><p>Clear states, honest copy and visible next steps did more for confidence than any single feature could.</p></div>
+        <div class="card"><b>AI is a studio, if you direct it.</b><p>Magnific gave a small team a full illustration studio. The taste, the family and the "no, softer" still had to come from us.</p></div>
+      </div>
+      <div class="lab" style="margin-top:50px">Already in motion</div>
+      <div class="next"><span>Dark mode</span><span>Rewards and activation</span><span>Out-of-app experiences</span><span>Wearables</span><span>Gamified credit progress</span><span>Cross-selling across Yield, Loans and cards</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="lab" style="color:#8590a8">Thanks for reading</div>
+    <h2 style="margin-top:16px">I'm Dammy, a product designer <span class="serif" style="color:var(--sun)">who ships.</span></h2>
+    <p style="margin-top:20px;max-width:640px">Seven years across fintech, infrastructure, AI and brand. If you're building something people should trust with their money, I'd love to talk.</p>
+    <div style="margin-top:30px;display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn" style="background:var(--sun);color:var(--ink)" href="https://madebydammy.xyz" target="_blank" rel="noopener">See more work at madebydammy.xyz</a>
+      <button class="btn" style="background:#1d2640" data-share>Share this case study</button>
+    </div>
+    <div class="srcs">
+      Sources for public facts: <a href="https://play.google.com/store/apps/details?id=com.creditdirectmobile.ng.cdlMobileApp" target="_blank" rel="noopener">Google Play listing</a> ·
+      <a href="https://apps.apple.com/ng/app/credit-direct-mobile/id6505102415" target="_blank" rel="noopener">App Store listing</a> ·
+      <a href="https://techcabal.com/2026/12/09/credit-direct-bets-on-ai-assisted-investing-with-the-launch-of-new-mobile-app/" target="_blank" rel="noopener">TechCabal, 9 Dec 2026</a> ·
+      <a href="https://www.creditdirect.ng/blog/2025-end-of-year-recap" target="_blank" rel="noopener">Credit Direct 2025 recap</a> ·
+      <a href="https://www.11fs.com/products/11fs-pulse-3-0" target="_blank" rel="noopener">11:FS Pulse</a> ·
+      <a href="https://magnific.com/" target="_blank" rel="noopener">Magnific</a>.
+      Internal figures come from Credit Direct's 2026 product discovery work.
+      <br>Design and words by Damilola Olayiwola. © 2026.
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* progress, bar, active chapter */
+const bar=$('#bar'),prog=$('#prog'),links=$$('#chap a');
+const secs=links.map(a=>$(a.getAttribute('href')));
+function onScroll(){
+  const h=document.documentElement, y=h.scrollTop, max=h.scrollHeight-h.clientHeight;
+  prog.style.width=(y/max*100)+'%'; bar.classList.toggle('on',y>40);
+  let cur=-1; secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});
+  links.forEach((a,i)=>a.classList.toggle('act',i===cur));
+  const act=links[cur]; if(act&&act._last!==true){links.forEach(l=>l._last=false);act._last=true;act.scrollIntoView({block:'nearest',inline:'center'})}
+}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,to=+el.dataset.count,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';if(reduce)return;const t0=performance.now(),d=1400;(function f(t){const k=Math.min(1,(t-t0)/d),v=to*(1-Math.pow(1-k,3));el.textContent=v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+$$('[data-count]').forEach(el=>cio.observe(el));
+
+/* before / after */
+const ba=$('#ba'),bi=$('input',ba);bi.addEventListener('input',()=>ba.style.setProperty('--p',bi.value+'%'));
+
+/* pains */
+const P=[
+ ['Everything was slow','Pages and bottom sheets took 5 to 6 seconds to show information. Waiting that long with your money on the line feels like something has gone wrong.','a-slow'],
+ ['A blurred home screen','New users saw a frosted, blurred home screen until they finished KYC. They never saw what they were signing up for, so there was no reason to keep going.','a-slow'],
+ ['Text doing the work of design','Too much reading to get anything done. Buttons sat in awkward places, needed extra taps after typing, and fought with active states for attention.','a-cta'],
+ ['Wasted space where it mattered','The home screen spent room on things that didn\'t help, like a banner for free transfers, while the main action, sending money, got no priority.','a-bad'],
+ ['Icons and states that confused','Filled and outline icons sat side by side, and a plus sign next to "Hi, Oluwadunsin" looked like "add something" but was actually the profile picture.','a-icons'],
+ ['Onboarding that didn\'t sell','Splash screens showed marketing images that didn\'t match their words, recovering from a wrong choice meant scrolling, and KYC errors were technical messages instead of help.','a-kyc'],
+ ['Trust gaps in the money words','Yields were shown per year but described as "quick returns", and withholding tax was easy to miss. In finance, small ambiguities feel like tricks.','a-kyc'],
+ ['Low contrast, unhelpful errors','Backgrounds fought with fields, and validation messages showed up too early or too late, with no help on how to fix things.','a-contrast'],
+ ['Empty states with nothing to do','Empty screens were dead ends instead of a nudge to the next best action, and there were no explainers to sell savings rates before people committed.','a-empty']
+];
+const pl=$('#pains .plist'),pimg=$('#pimg');
+P.forEach((p,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML=`<i>${String(i+1).padStart(2,'0')}</i><span>${p[0]}</span>`;b.onclick=()=>setP(i);pl.appendChild(b)});
+function setP(i){$$('button',pl).forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-selected',i===j)});const p=P[i];$('#ptitle').textContent=p[0];$('#pbody').textContent=p[1];const src='/credit-direct/img/'+p[2]+'.webp';if(!pimg.src.endsWith(src)){pimg.style.opacity=0;setTimeout(()=>{pimg.src=src;pimg.alt='Audit slide: '+p[0];pimg.onload=()=>pimg.style.opacity=1},200)}}
+setP(0);
+
+/* funnel + gauge */
+const fio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;fio.unobserve(e.target);
+ $$('.fill',e.target).forEach((f,i)=>setTimeout(()=>f.style.width=f.dataset.w+'%',reduce?0:i*250));
+ const C=2*Math.PI*84; $('#band').setAttribute('stroke-dasharray',`${C*.10} ${C}`); $('#band').setAttribute('stroke-dashoffset',`${-C*.15}`);
+ setTimeout(()=>{$('#arc').style.transition='stroke-dasharray 1.4s cubic-bezier(.2,.7,.2,1)';$('#arc').setAttribute('stroke-dasharray',`${C*.05} ${C}`)},reduce?0:300);
+}),{threshold:.3});
+fio.observe($('#funnel'));
+
+/* now vs v2 */
+const N=[
+ ['Onboarding',['One flow for everyone','KYC treated as a gate','No sense of progress','Existing customers start from scratch'],'From checking identity to building confidence.',['Guided, step-by-step journeys','KYC shown as progress, not a wall','Existing customers recognised early','A clear "you\'re ready" moment']],
+ ['Navigation',['Organised around features','Users work out what to do next','Little help inside flows'],'No more guessing what to do next.',['Organised around goals: pay, save, repay','A clear next step at every stage','Help built into the flow itself']],
+ ['Payments',['Built for success only','Failures handled after the fact','No visible status or timeline'],'Trust during failure, treated as a feature.',['Clear states: initiated, processing, completed, reversed','Visible timelines when something is slow','Updates before customers have to ask']],
+ ['Loans',['Loan details scattered','Repayment progress unclear','Few reminders'],'Loans you can understand and stay on top of.',['Balances, schedule and progress in one view','The full cost before you commit','Friendly reminders before due dates']],
+ ['Ecosystem',['Customer history ignored','App is one channel among many'],'The app becomes the front door to Credit Direct.',['One identity across loans, savings and payments','Context that follows the customer','Mobile as the main way in']],
+ ['Growth',['Spikes only when action is needed','Heavy reliance on support'],'The product drives growth, not campaigns.',['Engagement around the customer\'s money life','Value shown between transactions','Self-service that cuts support tickets']]
+];
+const nt=$('#nvvtabs');N.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n[0];b.onclick=()=>setN(i);nt.appendChild(b)});
+function setN(i){$$('button',nt).forEach((b,j)=>b.classList.toggle('on',i===j));const n=N[i];$('#nowlist').innerHTML=n[1].map(x=>`<li>${x}</li>`).join('');$('#v2big').textContent=n[2];$('#v2list').innerHTML=n[3].map(x=>`<li>${x}</li>`).join('')}
+setN(0);
+
+/* audiences */
+const A=[
+ ['Aspirational and convenience-first','They see credit as a way to grow their life faster: gadgets, travel, education, subscriptions. They are the bigger, longer-lasting customer base over the next five to ten years.',['Fast, low-friction access to small loans and buy now, pay later','Want to learn how limits, scores and repayment work','Respond to visible progress and instant approvals','Stay loyal when trust is earned early']],
+ ['Risk-aware and outcome-focused','They are already working and borrowing. They value reliability, control and clear terms over anything playful.',['Larger, structured credit like salary-backed loans','Predictable repayments and fee transparency','Use loan calculators, credit health and reminders','Care about security, compliance and good support']]
+];
+function setA(i){$$('#audpick button').forEach((b,j)=>b.classList.toggle('on',i===j));const a=A[i];$('#audout').innerHTML=`<h4>${a[0]}</h4><p>${a[1]}</p><ul>${a[2].map(x=>`<li>${x}</li>`).join('')}</ul>`}
+$$('#audpick button').forEach(b=>b.onclick=()=>setA(+b.dataset.a));setA(0);
+
+/* magnific */
+const M=[
+ ['m3-reduce-shine','Reduce the shine','magnific_reduce-the-shine_jUUXRptLD0'],
+ ['m4-no-cave','The asset shouldn\'t cave in','magnific_the-asset-shouldnt-cave-i_WDDXLfBcXe'],
+ ['m2-fuller','Make it fuller and wider','magnific_make-it-more-fuller-and-w_VXXg1uRMMU'],
+ ['m1-green-theme','Make the asset green themed','magnific_make-the-asset-green-them_cppL2zV0eP'],
+ ['m6-glitter','Add a bit of glitter','magnific_add-a-bit-of-glitter-and-_p8o14D2ehw'],
+ ['m5-blue-brighter','Make the blue brighter','magnific_make-the-blue-brighter-ma_Iff6GyEtvE']
+];
+const mc=$('#magchips'),mp=$('#magp'),mi=$('#magimg');let typer;
+M.forEach((m,i)=>{const b=document.createElement('button');b.innerHTML=`<img src="/credit-direct/img/mag-${m[0]}.webp" alt="">${m[1]}`;b.onclick=()=>setM(i);mc.appendChild(b)});
+function setM(i){$$('button',mc).forEach((b,j)=>b.classList.toggle('on',i===j));const m=M[i];
+ mi.style.opacity=0;setTimeout(()=>{mi.src=`/credit-direct/img/mag-${m[0]}.webp`;mi.alt='3D asset after the prompt: '+m[1];mi.style.opacity=1},220);
+ $('#magfile').textContent=m[2]+'.png';
+ clearInterval(typer);const t=m[1]+'.';if(reduce){mp.innerHTML=t+'<span class="cur"></span>';return}
+ let k=0;typer=setInterval(()=>{k++;mp.innerHTML=t.slice(0,k)+'<span class="cur"></span>';if(k>=t.length)clearInterval(typer)},32)}
+setM(0);
+
+/* gallery */
+const gal=$('#gal');$$('.galnav button').forEach(b=>b.onclick=()=>gal.scrollBy({left:(+b.dataset.g)*gal.clientWidth*.8,behavior:'smooth'}));
+
+/* phone explorer */
+const S=[
+ ['The new home','Your balance and the interest it earned, one tap to send, and Tasks that tell you exactly what to do next.','new-dash'],
+ ['Onboarding that helps','BVN first, with CLARA right beside the field to explain why we ask and how to find it if you forgot.','s-onboard'],
+ ['A first win, straight away','Right after verification, customers see what they already qualify for. Verified becomes ready.','s-firstwin'],
+ ['Cross-selling that feels like news','New products, like the Credit Direct card, arrive as moments in the More tab, not pop-up ads.','s-card'],
+ ['Dark mode, designed properly','We mapped how every colour, asset and state behaves in the dark before building it.','s-dark']
+];
+const pt=$('#ptabs'),ps=$('#pscr');
+S.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<b>${s[0]}</b><span>${s[1]}</span>`;b.onclick=()=>{setS(i);clearInterval(auto)};pt.appendChild(b);const im=new Image();im.src=`/credit-direct/img/${s[2]}.webp`;im.alt=s[0];im.loading='lazy';ps.appendChild(im)});
+function setS(i){$$('button',pt).forEach((b,j)=>b.classList.toggle('on',i===j));$$('img',ps).forEach((im,j)=>im.classList.toggle('on',i===j))}
+setS(0);let si=0,auto;const pio=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!reduce&&!auto){auto=setInterval(()=>{si=(si+1)%S.length;setS(si)},4200)}},{threshold:.5});pio.observe(ps);
+
+/* lead tabs */
+const L={'Solo':[['AI workflows for creating in-app assets','Every visual in the app'],['AI workflows for product design ideas','How the team explores faster'],['Research and the mobile product design strategy','The plan everything followed'],['Bringing CLARA into the app','An assistant that does things'],['Getting 11:FS Pulse for the team','Thousands of real journeys to learn from'],['Getting AI tools for the team','A small team with a studio\'s reach'],['The form and texture of the UX copy','Words people trust']],
+ 'Driving':[['Design strategy for the mobile app','Vision, values, audiences, metrics'],['Mental models for every flow','One product, not twenty features'],['Designing the new mobile app','End to end, on mobile and web'],['Research and design for UX innovation','New moments like the app widget']],
+ 'Shared':[['Colour system and type','Foundations of the design system'],['Guard rails for the design system','So the system stays a system'],['Workflows for design and product','Clear decisions, fewer surprises'],['Workflows for design and engineering','Handoffs that build what we meant']]};
+const lt=$('#leadtabs'),lg=$('#leadgrid');
+Object.keys(L).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k+' · '+L[k].length;b.onclick=()=>setL(k);lt.appendChild(b)});
+function setL(k){$$('button',lt).forEach(b=>b.classList.toggle('on',b.textContent.startsWith(k)));lg.innerHTML=L[k].map((x,i)=>`<div style="animation-delay:${i*50}ms">${x[0]}<small>${x[1]}</small></div>`).join('')}
+setL('Solo');
+
+/* team */
+const D=[['Damilola Olayiwola','Product Design Lead, mobile and web. Strategy, design system, the new app and website',1],['Praise Alabi','Product Designer. Defined and built the design system with me, the most hands-on'],['Martha Adeleke','Product Designer. Design system work'],['Kehinde Orugun','Product Designer, design team']];
+const T=[['Nifemi Oluboyede','Chief Product Officer'],['Grace Samuel','Head of Product'],['Anechile Okoaye','Technical Product Manager'],['Abimbola Bajomo','Technical Product Manager'],['Afolabi Odurinde','Mobile Developer'],['Osayi Akoko','Mobile Developer'],['Akinbode Abitogun','Web Frontend Developer']];
+const ini=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2);
+const cols=['#0b5fd9','#5fa344','#b3125e','#f6b53a','#0a2763','#1f7bf2','#7a4cc2'];
+const card=(p,i)=>`<div class="person${p[2]?' lead':''}"><div class="av" style="${p[2]?'':'background:'+cols[i%cols.length]}">${ini(p[0])}</div><div><b>${p[0]}</b><span>${p[1]}</span></div></div>`;
+$('#team-design').innerHTML=D.map(card).join('');$('#team-partners').innerHTML=T.map(card).join('');
+
+/* toast, share, copy */
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
+const copy=async s=>{try{await navigator.clipboard.writeText(s);return true}catch(e){const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}};
+$$('[data-share]').forEach(b=>b.onclick=async()=>{const u=location.href.split('#')[0];if(navigator.share){try{await navigator.share({title:document.title,url:u});return}catch(e){}}if(await copy(u))toast('Link copied')});
+$('[data-copytags]').onclick=async()=>{const s='Design: '+D.map(d=>d[0]).join(', ')+'\nInput and feedback: '+T.map(t=>`${t[0]} (${t[1]})`).join(', ');if(await copy(s))toast('Team list copied. Type @ before each name on LinkedIn to tag.')};
+
+/* lightbox */
+const lb=$('#lb'),lbi=$('img',lb);
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom],[data-zoomimg]');if(!z)return;const im=z.tagName==='IMG'?z:$('img',z);if(!im)return;lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;lb.classList.add('on')});
+lb.onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+})();
+</script>
+</body>
+</html>
