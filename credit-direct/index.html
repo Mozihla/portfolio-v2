@@ -376,6 +376,11 @@ main{padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:16px}
 .pulse-n>div:last-child{border-right:0}
 .pulse-n b{display:block;font-size:clamp(34px,3.6vw,52px);font-weight:500;letter-spacing:-.05em;line-height:1}
 .pulse-n span{font-size:14px;color:#4e5f82;display:block;margin-top:10px}
+.core{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px clamp(12px,1.5vw,16px) 14px}
+.core>div{aspect-ratio:1;border-radius:22px;background:radial-gradient(120% 90% at 50% 35%,#4a4a4e,#2e2e31 70%);display:grid;place-items:center;overflow:hidden}
+.core img{width:62%;max-height:70%;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45));transition:transform .8s var(--ease)}
+.core>div:hover img,.core>div.open img{transform:translateY(-8px) rotate(-3deg) scale(1.04)}
+@media(max-width:700px){.core{grid-template-columns:1fr 1fr}}
 .moods{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;padding:12px clamp(12px,1.5vw,16px) clamp(12px,1.5vw,16px)}
 .moods img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:20px}
 .moods .n:first-child img{aspect-ratio:auto}
@@ -383,7 +388,7 @@ main{padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:16px}
 </style>
   <div class="head">
     <div><div class="lab">[ 04 ] Research</div><h2>Learning from the best, without guessing.</h2></div>
-    <p class="sub rv">11:FS Pulse for real banking journeys, Mobbin for everything else. Hover to bring one back to colour.</p>
+    <p class="sub rv">11:FS Pulse for real banking journeys, Mobbin for everything else. Then a 3D family of our own.</p>
   </div>
   <div class="refgrid rv">
     <div class="ph n tap"><img src="/credit-direct/img/p-nubank.webp" alt="Nubank transfer complete"><span class="note">Nubank · the calm after a transfer</span></div>
@@ -396,11 +401,15 @@ main{padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:16px}
     <div><b class="ct">900+</b><span>financial brands, behind their logins</span></div>
     <div><b class="ct">4</b><span>journeys studied hardest</span></div>
   </div>
-  <div class="moods rv">
-    <div class="n tap"><img src="/credit-direct/img/mb-1.webp" alt="3D card reference" loading="lazy"><span class="note">Glass, depth and soft light: the moodboard that led to 3D objects instead of flat icons.</span></div>
-    <div class="n tap"><img src="/credit-direct/img/mb-2.webp" alt="Glassy 3D icon" loading="lazy"><span class="note">Tactile, but calm.</span></div>
-    <div class="n tap"><img src="/credit-direct/img/mb-3.webp" alt="Glassy card with coins" loading="lazy"><span class="note">Money as an object you can hold.</span></div>
+  <div class="core">
+    <div class="n tap"><img src="/credit-direct/img/core-up.webp" alt="3D send arrow on a soft tile" loading="lazy"><span class="note">Send</span></div>
+    <div class="n tap"><img src="/credit-direct/img/core-gift.webp" alt="3D gift box with green ribbon" loading="lazy"><span class="note">Gift a Yield</span></div>
+    <div class="n tap"><img src="/credit-direct/img/core-cash.webp" alt="3D case full of cash" loading="lazy"><span class="note">Cash on demand</span></div>
+    <div class="n tap"><img src="/credit-direct/img/core-lock.webp" alt="3D padlock on a plinth" loading="lazy"><span class="note">Locked savings</span></div>
+    <div class="n tap"><img src="/credit-direct/img/core-grad.webp" alt="3D graduation cap" loading="lazy"><span class="note">Target savings</span></div>
+    <div class="n tap"><img src="/credit-direct/img/core-vault.webp" alt="3D vault door" loading="lazy"><span class="note">Fixed Yield</span></div>
   </div>
+  <p class="cap" style="padding:0 clamp(24px,5vw,72px) clamp(24px,3vw,40px)">Assets core identity: mild, soft rubber with real depth and a light matte texture. Every other asset borrows from these six.</p>
 </section>
 
 <!-- 05 PROCESS -->
@@ -542,7 +551,9 @@ main{padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:16px}
 .pz-head h2{color:#fff;font-size:clamp(30px,3.6vw,52px);margin-top:12px}
 .pz-head p{color:#9db0d2;max-width:300px;font-size:15px}
 .pz-track{flex:1;display:flex;align-items:center;gap:clamp(14px,1.6vw,24px);padding:0 clamp(24px,4vw,60px);will-change:transform}
-.poster{--h:min(68vh,640px);height:var(--h);aspect-ratio:886/1500;flex:none;border-radius:26px;position:relative;overflow:hidden;color:#fff;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.poster{--h:min(70vh,660px);height:var(--h);aspect-ratio:1290/2796;flex:none;border-radius:26px;position:relative;overflow:hidden;color:#fff;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.poster img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.poster:hover img{transform:scale(1.03)}
 .poster h3{position:relative;z-index:4;font-weight:700;font-size:calc(var(--h)*.062);letter-spacing:-.035em;line-height:1.02;padding:calc(var(--h)*.065) calc(var(--h)*.05) 0}
 .poster p{position:relative;z-index:4;font-size:calc(var(--h)*.024);color:rgba(255,255,255,.9);padding:calc(var(--h)*.018) calc(var(--h)*.05) 0;line-height:1.35}
 .poster .stat{position:absolute;z-index:5;left:calc(var(--h)*.05);bottom:calc(var(--h)*.05);padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);font-size:12px}
@@ -557,13 +568,16 @@ main{padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:16px}
 </style>
   <div class="pz" id="pz">
     <div class="pz-stick"><div class="pz-clip">
-      <div class="pz-head"><div><div class="lab">[ The launch language ]</div><h2>Sky, stone and soft 3D.</h2></div><p>The store and campaign system, carried into every surface. Keep scrolling.</p></div>
+      <div class="pz-head"><div><div class="lab">[ The launch language ]</div><h2>Sky, stone and soft 3D.</h2></div><p>The eight App Store screens, the campaign system behind every surface. Keep scrolling.</p></div>
       <div class="pz-track" id="pztrack">
-        <div class="poster" style="background:linear-gradient(180deg,#0a4fc4,#2a7ee8 60%,#7db7fb)"><h3>Cash on demand, up to ₦5 million.</h3><p>A welcome offer the moment you're verified.</p><img class="mk" src="/credit-direct/img/x-hand.webp" alt="Hand holding a phone with a ₦2,000,000 loan offer" style="width:68%;right:-4%;bottom:-12%" data-pspeed=".06"><img class="fx bl" src="/credit-direct/img/x-pct.webp" alt="" style="width:20%;left:8%;top:46%" data-pspeed="-.14"><img class="cld" src="/credit-direct/img/h-cl1.webp" alt="" style="width:62%;left:-16%;bottom:-2%"><div class="stat"><b class="ct">₦2,000,000</b>first offer, shown here</div></div>
-        <div class="poster" style="background:linear-gradient(180deg,#1158d1,#4b97f3 70%,#a7cffd)"><h3>Glance and go.</h3><p>Balance, Yield, airtime and transfers from your home screen.</p><img class="mk" src="/credit-direct/img/x-widget.webp" alt="iPhone home screen with the Credit Direct widget" style="width:90%;left:5%;bottom:-13%" data-pspeed=".05"><img class="fx" src="/credit-direct/img/h-ast.webp" alt="" style="width:26%;right:-4%;top:34%" data-pspeed="-.16"><img class="cld" src="/credit-direct/img/h-cl3.webp" alt="" style="width:60%;right:-12%;bottom:2%"><div class="stat"><b class="ct">4</b>tasks, one long press</div></div>
-        <div class="poster" style="background:linear-gradient(180deg,#0d2a5c,#14468f 60%,#2b6fd0)"><h3>Expand your power in the More tab.</h3><p>Statements, credit reports, rewards and documents.</p><img class="mk" src="/credit-direct/img/x-more.webp" alt="Angled phone showing the More tab in dark mode" style="width:112%;left:-4%;bottom:-12%;transform:rotate(-4deg)" data-pspeed=".07"><img class="fx bl" src="/credit-direct/img/x-matte.webp" alt="" style="width:22%;right:6%;top:30%" data-pspeed="-.12"><div class="stat"><b class="ct">1</b>tab for everything else</div></div>
-        <div class="poster" style="background:linear-gradient(180deg,#1f5a1c,#3f8a2e 60%,#8bc66a)"><h3>Stay locked in. Maximise your returns.</h3><p>Fixed Yield, in dark mode.</p><img class="mk" src="/credit-direct/img/x-yield.webp" alt="Phone showing Fixed Yield in dark mode" style="width:80%;left:11%;bottom:-17%" data-pspeed=".06"><img class="fx" src="/credit-direct/img/x-green.webp" alt="" style="width:30%;left:-6%;top:42%" data-pspeed="-.15"><img class="cld" src="/credit-direct/img/h-cl3.webp" alt="" style="width:62%;right:-16%;bottom:0"><div class="stat"><b class="ct">4</b>ways to grow your money</div></div>
-        <div class="poster" style="background:linear-gradient(180deg,#0a4fc4,#3a8bf0 65%,#9ccbff)"><h3>Every bill, in a tap.</h3><p>Airtime, data, electricity, TV and more.</p><img class="mk" src="/credit-direct/img/x-bills.webp" alt="Hand holding a phone with the Pay your bills screen" style="width:72%;right:-2%;bottom:-14%" data-pspeed=".06"><img class="fx bl" src="/credit-direct/img/x-ast2.webp" alt="" style="width:28%;left:-6%;top:36%" data-pspeed="-.14"><img class="cld" src="/credit-direct/img/h-cl2.webp" alt="" style="width:62%;left:-16%;bottom:-2%"><div class="stat"><b>Free</b>bank transfers</div></div>
+        <figure class="poster"><img src="/credit-direct/img/as1.webp" alt="App Store screen: Meet the all-new Credit Direct app" loading="lazy"></figure>
+        <figure class="poster"><img src="/credit-direct/img/as2.webp" alt="App Store screen: All your financial needs in one place" loading="lazy"></figure>
+        <figure class="poster"><img src="/credit-direct/img/as3.webp" alt="App Store screen: Free bank transfers. Instant bill payments." loading="lazy"></figure>
+        <figure class="poster"><img src="/credit-direct/img/as4.webp" alt="App Store screen: Put your wealth growth on autopilot" loading="lazy"></figure>
+        <figure class="poster"><img src="/credit-direct/img/as5.webp" alt="App Store screen: Cash on demand, up to ₦5 million" loading="lazy"></figure>
+        <figure class="poster"><img src="/credit-direct/img/as6.webp" alt="App Store screen: Expand your power in the More tab" loading="lazy"></figure>
+        <figure class="poster"><img src="/credit-direct/img/as7.webp" alt="App Store screen: Glance and go with our new App Widget" loading="lazy"></figure>
+        <figure class="poster"><img src="/credit-direct/img/as8.webp" alt="App Store screen: Bank-grade security. 24/7 AI support." loading="lazy"></figure>
       </div>
       <div class="pz-bar"><i id="pzbar"></i></div>
     </div></div>
@@ -676,24 +690,34 @@ main{padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:16px}
 <section class="plate" style="background:linear-gradient(180deg,#eef5e3,#fbfaf7 80%)">
 <style>
 .shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:0 clamp(20px,4vw,56px)}
-.shelf button{aspect-ratio:1;border-radius:22px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);display:grid;place-items:center;transition:background .3s}
-.shelf button img{width:72%;filter:drop-shadow(0 18px 18px rgba(10,23,51,.2));transition:transform .5s var(--ease)}
+.shelf-l{display:flex;justify-content:space-between;padding:0 clamp(20px,4vw,56px) 10px}
+.shelf-l.b{padding-top:6px}
+.shelf button{aspect-ratio:1;overflow:hidden;border-radius:22px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);display:grid;place-items:center;transition:background .3s}
+.shelf button img{width:auto;height:56%;max-width:68%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(10,23,51,.2));transition:transform .5s var(--ease)}
 .shelf button:hover img{transform:translateY(-6px) rotate(-4deg) scale(1.05)}
 .shelf button.on{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
 @media(max-width:700px){.shelf{grid-template-columns:repeat(3,1fr)}}
-.term{margin:12px clamp(20px,4vw,56px) clamp(24px,4vw,56px);border-radius:22px;background:#111;color:#e9e9e9;padding:22px 26px}
+.term{margin:12px clamp(20px,4vw,56px) clamp(30px,4vw,56px);border-radius:22px;background:#111;color:#e9e9e9;padding:22px 26px}
 .term .p{font:400 clamp(17px,1.8vw,22px)/1.4 var(--m);color:#fff}
 .term .p::before{content:"› ";color:var(--y)}
 .term .p i{display:inline-block;width:10px;height:20px;background:var(--y);vertical-align:-3px;margin-left:2px;animation:bl 1s steps(1) infinite}
 @keyframes bl{50%{opacity:0}}
+.gifrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;padding:0 clamp(20px,4vw,56px) clamp(30px,4vw,56px)}
+.giff{border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(0,0,0,.4)}
+.giff img{width:100%}
+@media(max-width:760px){.gifrow{grid-template-columns:1fr}}
 .term .file{font:400 12px var(--m);color:#777;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
   <div class="head">
     <div><div class="lab">[ Visual language ]</div><h2>Every visual, made in Magnific.</h2></div>
-    <p class="sub rv">Brand shapes in, directed in plain words. Pick one to see its prompt.</p>
+    <p class="sub rv">The brand's own symbols, rebuilt in soft rubber, then matte. Pick one to see its prompt.</p>
   </div>
-  <div class="shelf" id="shelf"></div>
+  <div class="shelf-l"><span class="lab">[ 3D CDL symbols · soft rubber ]</span><span class="lab">01–06</span></div><div class="shelf" id="shelf"></div><div class="shelf-l b"><span class="lab">[ Same six · matte pass ]</span><span class="lab">07–12</span></div><div class="shelf" id="shelf2"></div>
   <div class="term"><div class="p" id="tp"></div><div class="file" id="tf"></div></div>
+  <div class="gifrow">
+    <figure class="giff"><img src="/credit-direct/img/assets-3d.gif" alt="Looping slideshow of the 18 CDL 3D assets" loading="lazy"></figure>
+    <div><div class="lab">[ The whole family, on loop ]</div><h3 style="margin-top:12px">Eighteen assets, one texture.</h3><p style="margin-top:12px;font-size:15px;max-width:360px">Six symbols in soft rubber, the same six in matte, and the six core identity objects.</p></div>
+  </div>
 </section>
 
 <!-- 09 DARK -->
@@ -1094,10 +1118,11 @@ $('#space').innerHTML=SP.map((p,i)=>`<div><span>${String(i+1).padStart(2,'0')}</
 seen($('#space'),v=>{if(v)$$('#space i').forEach((x,k)=>setTimeout(()=>x.style.width=x.dataset.w+'%',reduce?0:k*60))});
 
 /* magnific shelf */
-const M=[['m3-reduce-shine','Reduce the shine','magnific_reduce-the-shine'],['m4-no-cave',"The asset shouldn't cave in",'magnific_the-asset-shouldnt-cave-in'],['m2-fuller','Make it fuller and wider','magnific_make-it-more-fuller-and-wider'],['m1-green-theme','Make the asset green themed','magnific_make-the-asset-green-themed'],['m6-glitter','Add a bit of glitter','magnific_add-a-bit-of-glitter'],['m5-blue-brighter','Make the blue brighter','magnific_make-the-blue-brighter']];
+const M=[['i-tulip','Make the asset yellow, the','magnific_make-the-asset-yellow-the_p8oUorVehw'],['i-arrow','Keep the green color bright','magnific_keep-the-green-color-brig_aFQD6NBfSh'],['i-moons','Give it a soft matte texture','magnific_give-it-a-soft-matte-text_Ifa0Gz9tvE'],['i-ast','Give a soft matte texture','magnific_give-a-soft-matte-texture_yi6jD83PW9'],['i-leaf',"The asset shouldn't cave in",'magnific_the-asset-shouldnt-cave-i_WDDXLfBcXe'],['i-sprout','Give the asset a soft matte','magnific_give-the-asset-a-soft-mat_0eeo2kXTfW'],
+['m-tulip','Reduce the shine','magnific_reduce-the-shine_jUUXRptLD0'],['m-arrow','Give the asset a soft matte','magnific_give-the-asset-a-soft-mat_aFFKNV6fSh'],['m-moons','Give a soft matte texture','magnific_give-a-soft-matte-texture_rggDwZTxtc'],['m-ast','Add a matte texture over','magnific_add-a-matte-texture-over-_3zGoJHTREY'],['m-leaf','Make it more fuller and wider','magnific_make-it-more-fuller-and-w_VXXg1uRMMU'],['m-sprout','Make the asset green themed','magnific_make-the-asset-green-them_cppL2zV0eP']];
 const shelf=$('#shelf');let ty;
-M.forEach((m,i)=>{const b=document.createElement('button');b.innerHTML=`<img src="/credit-direct/img/mag-${m[0]}.webp" alt="3D asset: ${m[1]}">`;b.onclick=()=>sm(i);shelf.appendChild(b)});
-function sm(i){$$('button',shelf).forEach((b,j)=>b.classList.toggle('on',i===j));const t=M[i][1]+'.';$('#tf').textContent=M[i][2]+'.png';clearInterval(ty);const p=$('#tp');if(reduce){p.innerHTML=t+'<i></i>';return}let k=0;ty=setInterval(()=>{k++;p.innerHTML=t.slice(0,k)+'<i></i>';if(k>=t.length)clearInterval(ty)},34)}
+M.forEach((m,i)=>{const b=document.createElement('button');const host=i<6?shelf:$('#shelf2');b.innerHTML=`<img src="/credit-direct/img/${m[0]}.webp" alt="3D CDL symbol: ${m[1]}">`;b.onclick=()=>sm(i);host.appendChild(b)});
+function sm(i){$$('#shelf button,#shelf2 button').forEach((b,j)=>b.classList.toggle('on',i===j));const t=M[i][1]+(/the$|matte$|over$/.test(M[i][1])?'…':'.');$('#tf').textContent=M[i][2]+'.png';clearInterval(ty);const p=$('#tp');if(reduce){p.innerHTML=t+'<i></i>';return}let k=0;ty=setInterval(()=>{k++;p.innerHTML=t.slice(0,k)+'<i></i>';if(k>=t.length)clearInterval(ty)},34)}
 sm(0);
 
 /* website unravel */
@@ -1161,7 +1186,7 @@ $('#td').innerHTML=D.map(card).join('');$('#tp2').innerHTML=T.map(card).join('')
 
 /* ===== scroll animation system ===== */
 {
-const auto=['.head>div','.head>p','.olds .ph','.refgrid .ph','.drow .ph','.shot','.wshot','.nums>div','.big4>.n','.ov>button','.qrow','.phz>div','.pulse-n>div','.typ>div','.shelf button','.watch>.n','.tl>div','.les>div','.tr button','.team>div','.ramps>div','.pg','.reel img','.dir span','.moods>.n','.dsbox','.flist span','.okl>div','.cmp>div','.rules li','.ooa>div','.aw>div','.finding','.ba-wrap>div','.webshots>.wshot'];
+const auto=['.head>div','.head>p','.olds .ph','.refgrid .ph','.drow .ph','.shot','.wshot','.nums>div','.big4>.n','.ov>button','.qrow','.phz>div','.pulse-n>div','.typ>div','.shelf button','.watch>.n','.tl>div','.les>div','.tr button','.team>div','.ramps>div','.pg','.reel img','.dir span','.core>.n','.dsbox','.flist span','.okl>div','.cmp>div','.rules li','.ooa>div','.aw>div','.finding','.ba-wrap>div','.webshots>.wshot'];
 const els=new Set();auto.forEach(q=>$$(q).forEach(e=>{e.classList.remove('rv');els.add(e)}));
 els.forEach(e=>{const sib=[...e.parentElement.children].filter(x=>els.has(x));e.classList.add('sr');e.style.setProperty('--sd',Math.min(sib.indexOf(e),8)*70+'ms')});
 const sio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');sio.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
