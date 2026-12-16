@@ -86,6 +86,24 @@ main{padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:16px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px}
 .tabs button{padding:8px 14px;border-radius:99px;font-size:14px;box-shadow:inset 0 0 0 1px var(--line);transition:.2s}
 .tabs button.on{background:var(--ink);color:var(--bg);box-shadow:none}
+
+/* scroll animation system */
+.sr{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform 1.1s var(--ease);transition-delay:var(--sd,0ms)}
+.sr.in{opacity:1;transform:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease);transition-delay:var(--wd,0ms)}
+.split.in .w>span{transform:none}
+.plate.pl{transform:scale(var(--ps,1));transform-origin:50% 0}
+.mini{display:block;height:4px;border-radius:4px;background:#1b2a50;margin-top:18px;position:relative;overflow:hidden;max-width:180px}
+.mini i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:#dce9ff;transition:width 1.6s var(--ease) .2s}
+.mini i.r{background:#ff8a6b}
+.mini.band em{position:absolute;top:0;bottom:0;background:rgba(126,224,122,.45);border-radius:4px}
+.mini.band i{background:var(--y)}
+.tl{position:relative}
+.tl::after{content:"";position:absolute;left:0;top:0;height:2px;width:var(--tlw,0%);background:var(--blue);transition:width 2.2s var(--ease)}
+.sl-cl{position:absolute;z-index:3;pointer-events:none;width:26%;bottom:-8%;left:-5%;opacity:.95}
+.sl-cl.r{left:auto;right:-6%;width:30%;bottom:-10%}
+@media (prefers-reduced-motion:reduce){.sr,.split .w>span{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -110,6 +128,7 @@ main{padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:16px}
     <a href="#process"><em>05</em>Process</a>
     <a href="#motion"><em>06</em>In motion</a>
     <a href="#gallery"><em>07</em>The work</a>
+    <a href="#posters"><em>··</em>Launch language</a>
     <a href="#system"><em>08</em>Design system</a>
     <a href="#dark"><em>09</em>Dark mode</a>
     <a href="#web"><em>10</em>The website</a>
@@ -125,35 +144,48 @@ main{padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:16px}
 <main>
 
 <!-- HERO -->
-<section id="top" class="plate" style="background:linear-gradient(180deg,#0a5bd6 0%,#3a8bf2 58%,#9cc8ff 100%);color:#fff;min-height:min(92vh,900px)">
+<section id="top" class="plate hero2">
 <style>
-.hero-t{position:relative;z-index:3;padding:clamp(36px,5vw,64px) clamp(24px,5vw,64px) 0;display:flex;justify-content:space-between;gap:30px;align-items:flex-start;flex-wrap:wrap}
-.hero-t h1{font-size:clamp(44px,6.4vw,100px);max-width:820px}
-.hero-t h1 span{opacity:.55}
-.hero-t .lab{color:rgba(255,255,255,.75)}
-.hero-t .side{max-width:260px;font-size:15px;color:rgba(255,255,255,.85);padding-top:10px}
-.stage{position:relative;height:clamp(420px,52vw,640px);margin-top:10px}
-.stage .ph{position:absolute;bottom:-12%;left:50%}
-.stage .p1{--w:clamp(180px,18vw,250px);transform:translateX(calc(-50% - 112%)) translateY(var(--py1,0)) rotate(-9deg)}
-.stage .p2{--w:clamp(210px,21vw,290px);transform:translateX(-50%) translateY(var(--py2,0));z-index:2;bottom:-8%}
-.stage .p3{--w:clamp(180px,18vw,250px);transform:translateX(calc(-50% + 112%)) translateY(var(--py1,0)) rotate(9deg)}
-@media(max-width:700px){.stage .p1,.stage .p3{display:none}.stage .p2{--w:220px}}
+.hero2{container-type:inline-size;background:linear-gradient(180deg,#0a4fc4 0%,#1667df 38%,#3b8cf0 72%,#86bdfc 100%);color:#fff;aspect-ratio:1440/1010;min-height:620px;max-height:96vh;width:100%}
+.hero2 .ht{position:relative;z-index:4;padding:clamp(30px,4.6cqw,64px) clamp(24px,5.5cqw,80px);max-width:56cqw}
+.hero2 .pill2{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);font-size:13.5px}
+.hero2 .pill2 i{width:7px;height:7px;border-radius:50%;background:#7ee07a;box-shadow:0 0 0 0 rgba(126,224,122,.6);animation:live 2s infinite}
+@keyframes live{70%{box-shadow:0 0 0 8px rgba(126,224,122,0)}}
+.hero2 h1{font-size:clamp(38px,6.4cqw,96px);font-weight:700;letter-spacing:-.045em;line-height:.98;margin-top:22px}
+.hero2 h1 .lt{color:#bfe0ff}
+.hero2 .sub2{font-size:clamp(15px,1.5cqw,19px);color:rgba(255,255,255,.88);margin-top:24px;max-width:460px}
+.hero2 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.hero2 .chips span{padding:12px 18px;border-radius:14px;background:#0b0d12;color:#fff;font-size:14px;display:flex;gap:10px;align-items:center}
+.hero2 .chips span.g{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.hero2 .chips b{font-weight:600}
+.hero2 .rock{position:absolute;right:0;bottom:0;width:82.8%;z-index:2;pointer-events:none}
+.hero2 .rock img{width:100%}
+.hero2 .fl{position:absolute;pointer-events:none;will-change:transform}
+.hero2 .ast{left:75.7%;top:62.4%;width:19.9%;z-index:3;filter:drop-shadow(0 30px 30px rgba(6,30,80,.35))}
+.hero2 .ast img{animation:spinbob 9s ease-in-out infinite}
+@keyframes spinbob{50%{transform:translateY(-12px) rotate(10deg)}}
+.hero2 .c1{left:-5.9%;top:89.4%;width:27%;z-index:3}
+.hero2 .c2{left:69.9%;top:15.8%;width:20%;z-index:3}
+.hero2 .c3{left:69.6%;top:84%;width:22%;z-index:5}
+.hero2 .fl.cl img{animation:drift 14s ease-in-out infinite}
+@keyframes drift{50%{transform:translateX(18px)}}
+.hero2 .hstats{position:absolute;left:clamp(24px,5.5vw,80px);bottom:clamp(24px,3.5vw,48px);display:flex;gap:clamp(24px,3vw,48px);z-index:4}
+.hero2 .hstats b{display:block;font-size:clamp(26px,2.6vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1}
+.hero2 .hstats span{font-size:12.5px;color:rgba(255,255,255,.78)}
+@media(max-width:860px){.hero2{aspect-ratio:auto;min-height:0;max-height:none;padding-bottom:62vw}.hero2 .ht{max-width:none}.hero2 h1{font-size:clamp(38px,11cqw,64px)}.hero2 .rock{width:118%;right:-12%}.hero2 .ast{left:72%;top:auto;bottom:6%;width:26%}.hero2 .c2{left:auto;right:6%;top:auto;bottom:44%;width:28%}.hero2 .c3,.hero2 .c1{display:none}.hero2 .hstats{position:relative;left:auto;bottom:auto;padding:0 24px;margin-top:4px}}
 </style>
-  <div class="cloud" style="width:520px;height:240px;left:-120px;bottom:60px;opacity:.9"></div>
-  <div class="cloud" style="width:620px;height:260px;right:-160px;bottom:10px"></div>
-  <div class="hero-t">
-    <div><div class="lab" style="margin-bottom:22px">[ Credit Direct · App and web · 2026 ]</div>
-    <h1>Credit Direct, rebuilt <span>from the ground up.</span></h1></div>
-    <p class="side">From a place people passed through to a place they keep their money.</p>
+  <div class="ht">
+    <span class="pill2"><i></i>Live on iOS, Android and the web</span>
+    <h1 class="split">Credit Direct, rebuilt <span class="lt">from the ground up.</span></h1>
+    <p class="sub2">The full revamp of the app and website. Design led by Dammy Olayiwola, December 2025 to November 2026.</p>
+    <div class="chips"><span><b>Case study</b> · 15 chapters</span><span class="g">Scroll to explore ↓</span></div>
   </div>
-  <div class="stage" id="stage">
-    <img class="float" src="/credit-direct/img/mag-m5-blue-brighter.webp" alt="" style="width:170px;left:8%;top:6%;animation-delay:-2s">
-    <img class="float" src="/credit-direct/img/mag-m3-reduce-shine.webp" alt="" style="width:150px;right:9%;top:2%;animation-delay:-4s">
-    <img class="float" src="/credit-direct/img/mag-m1-green-theme.webp" alt="" style="width:120px;right:24%;bottom:30%;z-index:3;animation-delay:-1s">
-    <div class="ph p1"><img src="/credit-direct/img/n-yielddash.webp" alt="Yield dashboard"></div>
-    <div class="ph p2"><img src="/credit-direct/img/new-dash.webp" alt="New Credit Direct home"></div>
-    <div class="ph p3"><img src="/credit-direct/img/n-bankmonitor.webp" alt="Bank Monitor"></div>
-  </div>
+  <div class="hstats"><div><b class="ct">11</b><span>months, audit to launch</span></div><div><b class="ct">4</b><span>designers</span></div><div><b class="ct">3</b><span>surfaces</span></div></div>
+  <div class="fl cl c2" data-speed="-.12"><img src="/credit-direct/img/h-cl2.webp" alt=""></div>
+  <div class="rock" data-speed=".05"><img src="/credit-direct/img/h-rock.webp" alt="The new Credit Direct app on a phone, resting on a rock against a blue sky"></div>
+  <div class="fl ast" data-speed="-.18"><img src="/credit-direct/img/h-ast.webp" alt=""></div>
+  <div class="fl cl c1" data-speed="-.08"><img src="/credit-direct/img/h-cl1.webp" alt=""></div>
+  <div class="fl cl c3" data-speed="-.1"><img src="/credit-direct/img/h-cl3.webp" alt=""></div>
 </section>
 
 <!-- OVERVIEW -->
@@ -185,10 +217,10 @@ main{padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:16px}
     <button class="tap"><span class="lab">What shipped</span><b>A new app and website.</b><div class="mo"><p>Live in November 2026: guided onboarding, a first win after verification, clearer money movement, CLARA built in.</p></div></button>
   </div>
   <div class="nums">
-    <div class="rv"><b data-count="1029">1,029</b><span>customers surveyed</span></div>
-    <div class="rv"><b>1 in 7</b><span>verified users ever transacted</span></div>
-    <div class="rv"><b data-count="37.7" data-dec="1" data-suf="%">37.7%</b><span>signed up, never used it</span></div>
-    <div class="rv"><b>500K+</b><span>downloads before the rebuild</span></div>
+    <div class="rv"><b class="ct">1,029</b><span>customers surveyed</span></div>
+    <div class="rv"><b class="ct">1 in 7</b><span>verified users ever transacted</span></div>
+    <div class="rv"><b class="ct">37.7%</b><span>signed up, never used it</span></div>
+    <div class="rv"><b class="ct">500K+</b><span>downloads before the rebuild</span></div>
   </div>
 </section>
 
@@ -250,6 +282,7 @@ main{padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:16px}
 .bar{height:46px;border-radius:12px;background:#13224a;overflow:hidden}
 .bar i{display:flex;align-items:center;justify-content:flex-end;padding-right:14px;height:100%;width:0;border-radius:12px;background:#dce9ff;color:var(--navy);font:500 12px var(--m);font-style:normal;transition:width 1.6s var(--ease);white-space:nowrap;min-width:0}
 .bar i.hot{background:var(--y)}
+.bar i[style*="width"]{min-width:70px}
 @media(max-width:600px){.fun .row{grid-template-columns:1fr;gap:6px}}
 .marq{overflow:hidden;border-top:1px solid #1f2d52;border-bottom:1px solid #1f2d52;padding:28px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .marq div{display:flex;gap:56px;width:max-content;animation:mq 60s linear infinite}
@@ -266,10 +299,10 @@ main{padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:16px}
     <p class="sub rv">Funnel analytics, support tickets and a phone survey. Hover a number for the story.</p>
   </div>
   <div class="big4">
-    <div class="n tap" tabindex="0"><span class="lab">Activation</span><b>1<small> in </small>7</b><span class="note">Only one in seven customers who passed identity checks ever made a transaction.</span></div>
-    <div class="n tap" tabindex="0"><span class="lab">Dormant</span><b>37.7<small>%</small></b><span class="note">More than a third of surveyed sign-ups had never used the app at all.</span></div>
-    <div class="n tap" tabindex="0"><span class="lab">Drop-off</span><b>150K<small>+</small></b><span class="note">People who left before a wallet was even created, mostly during identity checks.</span></div>
-    <div class="n tap" tabindex="0"><span class="lab">Habit</span><b>~5<small>%</small></b><span class="note">Daily use as a share of monthly use. Healthy consumer fintech sits at 15 to 25%.</span></div>
+    <div class="n tap" tabindex="0"><span class="lab">Activation</span><b>1<small> in </small>7</b><span class="mini"><i data-w="14"></i></span><span class="note">Only one in seven customers who passed identity checks ever made a transaction.</span></div>
+    <div class="n tap" tabindex="0"><span class="lab">Dormant</span><b>37.7<small>%</small></b><span class="mini"><i data-w="37.7"></i></span><span class="note">More than a third of surveyed sign-ups had never used the app at all.</span></div>
+    <div class="n tap" tabindex="0"><span class="lab">Drop-off</span><b>150K<small>+</small></b><span class="mini"><i data-w="38" class="r"></i></span><span class="note">People who left before a wallet was even created, mostly during identity checks.</span></div>
+    <div class="n tap" tabindex="0"><span class="lab">Habit</span><b>~5<small>%</small></b><span class="mini band"><em style="left:15%;width:10%"></em><i data-w="5"></i></span><span class="note">Daily use as a share of monthly use. Healthy consumer fintech sits at 15 to 25%.</span></div>
   </div>
   <div class="fun" id="fun">
     <div class="lab">[ The shape of the funnel ]</div>
@@ -359,9 +392,9 @@ main{padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:16px}
     <div class="ph n tap"><img src="/credit-direct/img/p-revolut.webp" alt="Revolut scheduling"><span class="note">Revolut · scheduling made simple</span></div>
   </div>
   <div class="pulse-n">
-    <div><b>24,000+</b><span>journeys in the Pulse library</span></div>
-    <div><b>900+</b><span>financial brands, behind their logins</span></div>
-    <div><b>4</b><span>journeys studied hardest</span></div>
+    <div><b class="ct">24,000+</b><span>journeys in the Pulse library</span></div>
+    <div><b class="ct">900+</b><span>financial brands, behind their logins</span></div>
+    <div><b class="ct">4</b><span>journeys studied hardest</span></div>
   </div>
   <div class="moods rv">
     <div class="n tap"><img src="/credit-direct/img/mb-1.webp" alt="3D card reference" loading="lazy"><span class="note">Glass, depth and soft light: the moodboard that led to 3D objects instead of flat icons.</span></div>
@@ -498,6 +531,45 @@ main{padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:16px}
   <div class="sl-ui" id="slui"><button class="arrow" data-dir="-1" aria-label="Previous">←</button><div class="sl-bars" id="slbars"></div><button class="arrow" data-dir="1" aria-label="Next">→</button></div>
 </section>
 
+<!-- POSTERS -->
+<section id="posters" class="plate" style="overflow:visible;background:transparent">
+<style>
+.pz{position:relative}
+.pz-stick{position:sticky;top:0;height:100vh;padding:16px 0;display:flex}
+.pz-clip{position:relative;flex:1;border-radius:var(--r);overflow:hidden;background:#0d1b33;display:flex;flex-direction:column}
+.pz-head{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:clamp(26px,3.4vw,48px) clamp(24px,4vw,60px) 0;color:#fff}
+.pz-head .lab{color:#8fa3c7}
+.pz-head h2{color:#fff;font-size:clamp(30px,3.6vw,52px);margin-top:12px}
+.pz-head p{color:#9db0d2;max-width:300px;font-size:15px}
+.pz-track{flex:1;display:flex;align-items:center;gap:clamp(14px,1.6vw,24px);padding:0 clamp(24px,4vw,60px);will-change:transform}
+.poster{--h:min(68vh,640px);height:var(--h);aspect-ratio:886/1500;flex:none;border-radius:26px;position:relative;overflow:hidden;color:#fff;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.poster h3{position:relative;z-index:4;font-weight:700;font-size:calc(var(--h)*.062);letter-spacing:-.035em;line-height:1.02;padding:calc(var(--h)*.065) calc(var(--h)*.05) 0}
+.poster p{position:relative;z-index:4;font-size:calc(var(--h)*.024);color:rgba(255,255,255,.9);padding:calc(var(--h)*.018) calc(var(--h)*.05) 0;line-height:1.35}
+.poster .stat{position:absolute;z-index:5;left:calc(var(--h)*.05);bottom:calc(var(--h)*.05);padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);font-size:12px}
+.poster .stat b{display:block;font-size:calc(var(--h)*.036);font-weight:600;letter-spacing:-.02em;line-height:1.05}
+.poster .mk{position:absolute;z-index:2;will-change:transform}
+.poster .fx{position:absolute;z-index:3;pointer-events:none;will-change:transform}
+.poster .bl{filter:blur(4px)}
+.poster .cld{position:absolute;z-index:4;pointer-events:none;opacity:.95}
+.pz-bar{height:3px;margin:0 clamp(24px,4vw,60px) 22px;border-radius:3px;background:rgba(255,255,255,.12)}
+.pz-bar i{display:block;height:100%;width:0;background:#fff;border-radius:3px}
+@media(max-width:700px){.poster{--h:62vh}.pz-head p{display:none}}
+</style>
+  <div class="pz" id="pz">
+    <div class="pz-stick"><div class="pz-clip">
+      <div class="pz-head"><div><div class="lab">[ The launch language ]</div><h2>Sky, stone and soft 3D.</h2></div><p>The store and campaign system, carried into every surface. Keep scrolling.</p></div>
+      <div class="pz-track" id="pztrack">
+        <div class="poster" style="background:linear-gradient(180deg,#0a4fc4,#2a7ee8 60%,#7db7fb)"><h3>Cash on demand, up to ₦5 million.</h3><p>A welcome offer the moment you're verified.</p><img class="mk" src="/credit-direct/img/x-hand.webp" alt="Hand holding a phone with a ₦2,000,000 loan offer" style="width:68%;right:-4%;bottom:-12%" data-pspeed=".06"><img class="fx bl" src="/credit-direct/img/x-pct.webp" alt="" style="width:20%;left:8%;top:46%" data-pspeed="-.14"><img class="cld" src="/credit-direct/img/h-cl1.webp" alt="" style="width:62%;left:-16%;bottom:-2%"><div class="stat"><b class="ct">₦2,000,000</b>first offer, shown here</div></div>
+        <div class="poster" style="background:linear-gradient(180deg,#1158d1,#4b97f3 70%,#a7cffd)"><h3>Glance and go.</h3><p>Balance, Yield, airtime and transfers from your home screen.</p><img class="mk" src="/credit-direct/img/x-widget.webp" alt="iPhone home screen with the Credit Direct widget" style="width:90%;left:5%;bottom:-13%" data-pspeed=".05"><img class="fx" src="/credit-direct/img/h-ast.webp" alt="" style="width:26%;right:-4%;top:34%" data-pspeed="-.16"><img class="cld" src="/credit-direct/img/h-cl3.webp" alt="" style="width:60%;right:-12%;bottom:2%"><div class="stat"><b class="ct">4</b>tasks, one long press</div></div>
+        <div class="poster" style="background:linear-gradient(180deg,#0d2a5c,#14468f 60%,#2b6fd0)"><h3>Expand your power in the More tab.</h3><p>Statements, credit reports, rewards and documents.</p><img class="mk" src="/credit-direct/img/x-more.webp" alt="Angled phone showing the More tab in dark mode" style="width:112%;left:-4%;bottom:-12%;transform:rotate(-4deg)" data-pspeed=".07"><img class="fx bl" src="/credit-direct/img/x-matte.webp" alt="" style="width:22%;right:6%;top:30%" data-pspeed="-.12"><div class="stat"><b class="ct">1</b>tab for everything else</div></div>
+        <div class="poster" style="background:linear-gradient(180deg,#1f5a1c,#3f8a2e 60%,#8bc66a)"><h3>Stay locked in. Maximise your returns.</h3><p>Fixed Yield, in dark mode.</p><img class="mk" src="/credit-direct/img/x-yield.webp" alt="Phone showing Fixed Yield in dark mode" style="width:80%;left:11%;bottom:-17%" data-pspeed=".06"><img class="fx" src="/credit-direct/img/x-green.webp" alt="" style="width:30%;left:-6%;top:42%" data-pspeed="-.15"><img class="cld" src="/credit-direct/img/h-cl3.webp" alt="" style="width:62%;right:-16%;bottom:0"><div class="stat"><b class="ct">4</b>ways to grow your money</div></div>
+        <div class="poster" style="background:linear-gradient(180deg,#0a4fc4,#3a8bf0 65%,#9ccbff)"><h3>Every bill, in a tap.</h3><p>Airtime, data, electricity, TV and more.</p><img class="mk" src="/credit-direct/img/x-bills.webp" alt="Hand holding a phone with the Pay your bills screen" style="width:72%;right:-2%;bottom:-14%" data-pspeed=".06"><img class="fx bl" src="/credit-direct/img/x-ast2.webp" alt="" style="width:28%;left:-6%;top:36%" data-pspeed="-.14"><img class="cld" src="/credit-direct/img/h-cl2.webp" alt="" style="width:62%;left:-16%;bottom:-2%"><div class="stat"><b>Free</b>bank transfers</div></div>
+      </div>
+      <div class="pz-bar"><i id="pzbar"></i></div>
+    </div></div>
+  </div>
+</section>
+
 <!-- 08 DESIGN SYSTEM -->
 <section id="system" class="plate" style="background:#0e1a22;color:#e9f0e3">
 <style>
@@ -593,9 +665,9 @@ main{padding:16px 16px 16px 0;display:flex;flex-direction:column;gap:16px}
     <p class="sub rv">The longest small decision of the project.</p>
   </div>
   <div class="typ">
-    <div><span class="lab">Before · Poppins</span><div class="spec" style="font-family:Poppins,var(--f);font-weight:600">Aa Gg</div><div class="num" style="font-family:Poppins,var(--f)">₦2,000,000.00</div><p class="verdict">The old app's face. Friendly, but it lacked personality and didn't feel sturdy or assuring enough for money.</p></div>
-    <div><span class="lab">Loved · Museo Sans</span><div class="spec" style="font-family:'Museo Sans',var(--f);font-weight:500">Aa Gg</div><div class="num" style="font-family:'Museo Sans',var(--f)">₦2,000,000.00</div><p class="verdict">Worked beautifully. But licensing across app and web got in the way, so we went shopping for the closest best thing.</p><p class="cap">Licensed face, shown in a stand-in here.</p></div>
-    <div><span class="lab">Chosen · Onest</span><div class="spec" style="font-family:Onest,var(--f);font-weight:700">Aa Gg</div><div class="num" style="font-family:Onest,var(--f)">₦2,000,000.00</div><p class="verdict">Open source, close to Museo in warmth, with numbers that stay clear at small sizes.</p></div>
+    <div><span class="lab">Before · Poppins</span><div class="spec" style="font-family:Poppins,var(--f);font-weight:600">Aa Gg</div><div class="num ct" style="font-family:Poppins,var(--f)">₦2,000,000.00</div><p class="verdict">The old app's face. Friendly, but it lacked personality and didn't feel sturdy or assuring enough for money.</p></div>
+    <div><span class="lab">Loved · Museo Sans</span><div class="spec" style="font-family:'Museo Sans',var(--f);font-weight:500">Aa Gg</div><div class="num ct" style="font-family:'Museo Sans',var(--f)">₦2,000,000.00</div><p class="verdict">Worked beautifully. But licensing across app and web got in the way, so we went shopping for the closest best thing.</p><p class="cap">Licensed face, shown in a stand-in here.</p></div>
+    <div><span class="lab">Chosen · Onest</span><div class="spec" style="font-family:Onest,var(--f);font-weight:700">Aa Gg</div><div class="num ct" style="font-family:Onest,var(--f)">₦2,000,000.00</div><p class="verdict">Open source, close to Museo in warmth, with numbers that stay clear at small sizes.</p></div>
   </div>
   <div class="flist"><span class="lab" style="box-shadow:none;padding-left:0">Also auditioned:</span><span>Pliant</span><span>Nacelle</span><span>Neulis</span><span>Geomanist</span><span>Aileron</span><span>Visuelt Pro</span><span>TT Norms Pro</span><span>Strichpunkt Sans</span><span>Open Sauce Sans</span><span>Schibsted Grotesk</span><span>Epilogue</span></div>
 </section>
@@ -989,17 +1061,17 @@ $$('.shot[data-flow]').forEach((shot,si2)=>{
 
 /* slideshow */
 const SL=[
- {bg:'#cfe2ff',c:'#0a1733',t:'Home, rebuilt',s:'Your money first, one tap to send.',ph:['new-dash','n-transfer','n-bankmonitor']},
- {bg:'#d9e8c5',c:'#1f3311',t:'The Yield family',s:'Flex, Fixed, Target, Gift.',ph:['n-yielddash','n-flexsplash','n-gift','n-interest']},
+ {bg:'linear-gradient(180deg,#0a4fc4,#2a7ee8 60%,#9ccbff)',c:'#fff',cl:1,t:'Home, rebuilt',s:'Your money first, one tap to send.',ph:['new-dash','n-transfer','n-bankmonitor']},
+ {bg:'linear-gradient(180deg,#1f5a1c,#3f8a2e 60%,#9fd27c)',c:'#fff',cl:1,t:'The Yield family',s:'Flex, Fixed, Target, Gift.',ph:['n-yielddash','n-flexsplash','n-gift','n-interest']},
  {bg:'#0b0f16',c:'#fff',t:'Night shift',s:'Dark mode with its own tokens.',ph:['d-dash2','d-yield','d-loans']},
  {bg:'#1d6b2f',c:'#fff',t:'On the web',s:'The Yield page.',br:'wp-yield'},
  {bg:'#f3e7cf',c:'#3a2a10',t:'Credit, clearly',s:'Offers, tiers and reports in reach.',ph:['n-splash','s-firstwin','n-tiering','n-creditreport']},
  {bg:'#0a1733',c:'#fff',t:'Insight, published',s:'The 2025 Credit Report page.',br:'wp-report'},
  {bg:'#e9e4f7',c:'#22143d',t:'Everything else',s:'Bills, More and new products.',ph:['n-allbills','n-more','s-card']},
- {bg:'#0b5fd9',c:'#fff',t:'Loans, without the fine print',s:'The Loans page.',br:'wp-loans'},
+ {bg:'linear-gradient(180deg,#0a4fc4,#3a8bf0 65%,#9ccbff)',c:'#fff',cl:1,t:'Loans, without the fine print',s:'The Loans page.',br:'wp-loans'},
  {bg:'#ecebe8',c:'#121212',t:'Payments',s:'Free transfers, instant bills.',br:'wp-pay'}];
 const show=$('#show'),bars2=$('#slbars'),ui=$('#slui');
-show.innerHTML=SL.map((s,i)=>`<div class="slide" style="background:${s.bg};color:${s.c}"><div class="comp">${s.br?`<div class="br"><div class="ch"><i></i><i></i><i></i><span>creditdirect.ng</span></div><div class="vp"><img src="/credit-direct/img/${s.br}.webp" alt="${s.t}" loading="lazy"></div></div>`:s.ph.map(p=>`<div class="ph"><img src="/credit-direct/img/${p}.webp" alt="" loading="lazy"></div>`).join('')}</div><div class="sl-cap"><b>${s.t}</b><span>${s.s}</span></div><div class="sl-num">${String(i+1).padStart(2,'0')} / ${String(SL.length).padStart(2,'0')}</div></div>`).join('');
+show.innerHTML=SL.map((s,i)=>`<div class="slide" style="background:${s.bg};color:${s.c}"><div class="comp">${s.br?`<div class="br"><div class="ch"><i></i><i></i><i></i><span>creditdirect.ng</span></div><div class="vp"><img src="/credit-direct/img/${s.br}.webp" alt="${s.t}" loading="lazy"></div></div>`:s.ph.map(p=>`<div class="ph"><img src="/credit-direct/img/${p}.webp" alt="" loading="lazy"></div>`).join('')}</div>${s.cl?'<img class="sl-cl" src="/credit-direct/img/h-cl1.webp" alt=""><img class="sl-cl r" src="/credit-direct/img/h-cl3.webp" alt="">':''}<div class="sl-cap"><b>${s.t}</b><span>${s.s}</span></div><div class="sl-num">${String(i+1).padStart(2,'0')} / ${String(SL.length).padStart(2,'0')}</div></div>`).join('');
 bars2.innerHTML=SL.map((s,i)=>`<button aria-label="Slide ${i+1}: ${s.t}"></button>`).join('');
 const slides=$$('.slide',show),sb=$$('button',bars2);let cur=0,st2,paused=false,inView=false;const SD=5500;
 function go(n){cur=(n+SL.length)%SL.length;slides.forEach((s,i)=>s.classList.toggle('on',i===cur));sb.forEach((b,i)=>{b.className=i<cur?'done':i===cur?'on':'';});sb[cur].style.setProperty('--d',SD+'ms');plan()}
@@ -1086,6 +1158,53 @@ const D=[['Damilola Olayiwola','Design lead, mobile and web',1],['Praise Alabi',
 const T=[['Nifemi Oluboyede','Chief Product Officer'],['Grace Samuel','Head of Product'],['Anechile Okoaye','Technical Product Manager'],['Abimbola Bajomo','Technical Product Manager'],['Afolabi Odurinde','Mobile Developer'],['Osayi Akoko','Mobile Developer'],['Akinbode Abitogun','Web Frontend Developer']];
 const card=p=>`<div class="${p[2]?'ld':''}"><b>${p[0]}</b><span>${p[1]}</span></div>`;
 $('#td').innerHTML=D.map(card).join('');$('#tp2').innerHTML=T.map(card).join('')+'<div></div>';
+
+/* ===== scroll animation system ===== */
+{
+const auto=['.head>div','.head>p','.olds .ph','.refgrid .ph','.drow .ph','.shot','.wshot','.nums>div','.big4>.n','.ov>button','.qrow','.phz>div','.pulse-n>div','.typ>div','.shelf button','.watch>.n','.tl>div','.les>div','.tr button','.team>div','.ramps>div','.pg','.reel img','.dir span','.moods>.n','.dsbox','.flist span','.okl>div','.cmp>div','.rules li','.ooa>div','.aw>div','.finding','.ba-wrap>div','.webshots>.wshot'];
+const els=new Set();auto.forEach(q=>$$(q).forEach(e=>{e.classList.remove('rv');els.add(e)}));
+els.forEach(e=>{const sib=[...e.parentElement.children].filter(x=>els.has(x));e.classList.add('sr');e.style.setProperty('--sd',Math.min(sib.indexOf(e),8)*70+'ms')});
+const sio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');sio.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+els.forEach(e=>sio.observe(e));
+/* headline word reveal */
+$$('.head h2,.tourists h2,.clara h2,.endrow h2,.pz-head h2').forEach(h=>h.classList.add('split'));
+$$('.split').forEach(h=>{
+ const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=t;w.appendChild(i);f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};
+ walk(h);$$('.w>span',h).forEach((x,k)=>x.style.setProperty('--wd',k*55+'ms'));
+ h.closest('.sr')&&h.closest('.sr').classList.remove('sr');
+ new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){h.classList.add('in');o.disconnect()}}),{threshold:.2}).observe(h)});
+if(reduce)$$('.split,.sr').forEach(e=>e.classList.add('in'));
+
+/* animated numbers: every number inside these containers counts up */
+$$('.big4 b').forEach(b=>b.classList.add('ct'));
+const fmt=(v,dec,comma)=>{let t=v.toFixed(dec);if(comma){const [a,b2]=t.split('.');t=a.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(b2!==undefined?'.'+b2:'')}return t};
+$$('.ct').forEach(el=>{
+ const nodes=[];const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);while(tw.nextNode())nodes.push(tw.currentNode);
+ nodes.forEach(n=>{const parts=n.textContent.split(/(\d[\d,]*(?:\.\d+)?)/);if(parts.length<2)return;const f=document.createDocumentFragment();
+  parts.forEach((p,i)=>{if(i%2){const sp=document.createElement('span');sp.className='cn';sp.dataset.to=p.replace(/,/g,'');sp.dataset.dec=(p.split('.')[1]||'').length;sp.dataset.comma=p.includes(',')?1:'';sp.textContent=p;sp.style.fontVariantNumeric='tabular-nums';f.appendChild(sp)}else if(p)f.appendChild(document.createTextNode(p))});n.replaceWith(f)});
+ new IntersectionObserver((es,o)=>es.forEach(en=>{if(!en.isIntersecting)return;o.disconnect();if(reduce)return;
+  $$('.cn',el).forEach(sp=>{const to=+sp.dataset.to,dec=+sp.dataset.dec,cm=!!sp.dataset.comma,t0=performance.now(),D=1400+Math.min(800,Math.log10(to+1)*250);
+   (function f(t){const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,4);sp.textContent=fmt(to*e,dec,cm);if(k<1)requestAnimationFrame(f);else sp.textContent=fmt(to,dec,cm)})(t0)})}),{threshold:.5}).observe(el)});
+/* infometric bars */
+seen($('#data'),v=>{if(v)$$('.mini i').forEach(i=>i.style.width=i.dataset.w+'%')},.25);
+seen($('.tl'),v=>{if(v)$('.tl').style.setProperty('--tlw','100%')},.3);
+
+/* parallax + plate settle + posters horizontal scroll */
+const par=$$('[data-speed]'),pars=$$('[data-pspeed]'),plates=$$('main>.plate').filter(p=>!['web','posters','top'].includes(p.id));
+plates.forEach(p=>p.classList.add('pl'));
+const pz=$('#pz'),pzt=$('#pztrack'),pzb=$('#pzbar');
+let ticking=false;
+function frame(){ticking=false;const vh=innerHeight;
+ if(!reduce){par.forEach(e=>{const r=e.getBoundingClientRect(),c=r.top+r.height/2-vh/2;e.style.transform=`translate3d(0,${(c*+e.dataset.speed).toFixed(1)}px,0)`});
+  plates.forEach(p=>{const r=p.getBoundingClientRect();if(r.top>vh||r.bottom<0)return;const k=Math.min(1,Math.max(0,(vh-r.top)/(vh*.6)));p.style.setProperty('--ps',(0.965+0.035*k).toFixed(4))})}
+ if(pz){const r=pz.getBoundingClientRect(),tot=pz.offsetHeight-vh,p=Math.min(1,Math.max(0,-r.top/Math.max(1,tot)));const max=Math.max(0,pzt.scrollWidth-pzt.clientWidth);
+  pzt.style.transform=`translate3d(${(-p*max).toFixed(1)}px,0,0)`;pzb.style.width=(p*100)+'%';
+  if(!reduce)pars.forEach(e=>{const r2=e.parentElement.getBoundingClientRect(),c=r2.left+r2.width/2-innerWidth/2;const base=e.style.transform.replace(/translate3d\([^)]*\)\s*/,'');e.style.transform=`translate3d(${(c*+e.dataset.pspeed).toFixed(1)}px,0,0) ${base}`})}}
+function sizePz(){if(!pz)return;const max=Math.max(0,pzt.scrollWidth-pzt.clientWidth);pz.style.height=(innerHeight+max*1.1)+'px'}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+addEventListener('resize',()=>{sizePz();frame()});addEventListener('load',()=>{sizePz();frame()});
+$$('img',pzt).forEach(i=>i.addEventListener('load',sizePz));sizePz();frame();
+}
 
 /* lightbox, share, copy */
 const lb=$('#lb'),lbi=$('img',lb);function openLB(im){lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;lb.style.display='flex'}
