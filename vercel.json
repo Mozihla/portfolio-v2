@@ -18,11 +18,24 @@
           "value": "noindex"
         }
       ]
+    },
+    {
+      "source": "/lab/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=600"
+        }
+      ]
     }
   ],
   "functions": {
     "api/access.js": {
-      "includeFiles": "{index.html,assets/s/**,assets/p/**,media/vault/**}",
+      "includeFiles": "{index.html,assets/s/**,media/vault/**}",
       "maxDuration": 10
     }
   }
