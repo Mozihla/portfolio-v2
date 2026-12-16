@@ -1018,6 +1018,7 @@ const STRATS = window.STRAT_DOCS || [];
 const LEAD_DECKS = ["renmoney-design-strategy-2025","credit-direct-design-strategy"];
 const STRAT = Object.fromEntries(STRATS.map((d,i)=>[d.slug,i]));
 const WORK_ALL = [
+  ["Credit Direct","2026","Full App and Web Revamp","credit-direct-app-revamp","p"],
   ["Renmoney MFB","2024","Loan Flow Optimization","renmoney-loan-optimization","p"],
   ["Renmoney MFB","2024","Full App Revamp","renmoney-product-revamp-2","p"],
   ["Rivr","2026","Cross-border Payments Platform","rivr-product","p"],
@@ -1090,7 +1091,9 @@ const FILTERS = [["all","All",""],["product-design","Product","p"],["design-syst
 const CAT_LABEL = {p:"Product design", d:"Design system", b:"Brand identity", s:"Strategy", o:"Other"};
 
 /* Featured work: the stories that position Dammy best (fintech outcomes → systems → brand) */
+const EXT = {"credit-direct-app-revamp":"/credit-direct"};
 const FEATURED = [
+  {slug:"credit-direct-app-revamp", yr:"2026", img:"/credit-direct/img/cover.webp", co:"Credit Direct", tg:"From a place people passed through to a place they keep their money.", ds:"Leading the full revamp of Credit Direct’s app and website, from the first audit to launch. Award-winning, live since November 2026.", tags:["Product","Strategy","Design lead"]},
   {slug:"renmoney-product-revamp-2", pick:"Redesigned Renmoney app screens", co:"Renmoney", tg:"77% more people kept coming back.", ds:"Rebuilding the core app — loans, savings and everyday banking — for one of Nigeria’s leading digital banks.", tags:["Product","Strategy","Research"]},
   {slug:"quickteller-remit", co:"Interswitch · QuickTeller Remit", tg:"Sending money home shouldn’t feel like compliance.", ds:"A regulated remittance app for Africans in the UK, across four corridors to Nigeria, Uganda, Kenya and Ghana.", tags:["Product","0 → 1","Fintech"], vid:"quickteller-remit"},
   {slug:"renmoney-loan-optimization", co:"Renmoney", tg:"Fixing the leak in a bank’s main revenue line.", ds:"Tracing why loan applications stalled at a three-screen form, then redesigning the flow until drop-off fell by 70%.", tags:["Product","Data","Lending"]},
@@ -1334,14 +1337,14 @@ function featMedia(f, slug){
   return `<span class="media">${inner}</span>`;
 }
 function Featured(){
-  const list = FEATURED.filter(f => f.slug in CASE && !hiddenCase(f.slug));
+  const list = FEATURED.filter(f => (f.slug in CASE || EXT[f.slug]) && !hiddenCase(f.slug));
   let out = "";
   list.forEach((f,i) => {
-    const c = CASES[CASE[f.slug]];
-    out += `<a class="feat" href="#work/${f.slug}" data-cur="View case">
+    const ext = EXT[f.slug], c = ext ? {yr:f.yr} : CASES[CASE[f.slug]];
+    out += `<a class="feat" href="${ext || "#work/"+f.slug}" data-cur="View case">
       <span class="cap" data-r><span class="n">${pad2(i+1)} / ${pad2(list.length)}</span><span class="co">${esc(f.co)}</span><span class="tg">${esc(f.tg)}</span><span class="ds">${esc(f.ds)}</span>
         <span class="tags">${f.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}<span class="tag">${c.yr}</span></span></span>
-      <span data-r style="--d:.06s">${featMedia(f, f.slug)}</span></a>`;
+      <span data-r style="--d:.06s">${ext ? `<span class="media"><img src="${f.img}" alt="${esc(f.co)}: the new app" loading="lazy" decoding="async"></span>` : featMedia(f, f.slug)}</span></a>`;
     const q = GIANT.find(g => g[2] === i);
     if(q){
       const [ , , name, role, , , av] = TESTIMONIALS[q[0]];
@@ -1366,6 +1369,7 @@ function IndexRow(w){
   const cells = (end) => `<span class="c1">${esc(co)}</span><span class="c2">${esc(title)}${wip}</span><span class="c3">${CAT_LABEL[cat]||""}</span><span class="c4">${yr}</span><span class="c5">${end}</span>`;
   const k = `data-k="${WORK.indexOf(w)}"`;
   if(st==="soon") return `<div class="ix-r soon" ${k} aria-disabled="true">${cells(`${LOCK_IC}Soon`)}</div>`;
+  if(EXT[slug]) return `<a class="ix-r" ${k} href="${EXT[slug]}" data-cur="View case">${cells(`Case study <span class="arr">↗</span>`)}</a>`;
   if(VAULT.locked(slug)) return `<a class="ix-r" ${k} href="#work/${slug}" data-cur="Locked">${cells(`${LOCK_IC}NDA`)}</a>`;
   if(slug in STRAT) return `<a class="ix-r" ${k} href="#work/${slug}" data-cur="Open deck">${cells(`${LOCK_IC}Deck <span class="arr">↗</span>`)}</a>`;
   if(internal) return `<a class="ix-r" ${k} href="#work/${slug}" data-peek="${slug}">${cells(`View <span class="arr">↗</span>`)}</a>`;
