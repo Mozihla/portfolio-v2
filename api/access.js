@@ -73,7 +73,7 @@ function locks() {
 function catalogue() {
   const { D, docs, protos } = locks();
   const out = {};
-  (protos || []).forEach(d => { out[d.slug] = { kind: "p", title: d.short + " (live prototype)", client: d.client }; });
+  (protos || []).filter(d => d.locked).forEach(d => { out[d.slug] = { kind: "p", title: d.short + " (live prototype)", client: d.client }; });
   (docs || []).forEach(d => { out[d.slug] = { kind: "s", title: d.title, client: d.client }; });
   ((D && D.items) || []).forEach(d => { out[d.slug] = { kind: "d", title: d.title, client: d.client }; });
   return out;
