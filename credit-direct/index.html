@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Credit Direct, rebuilt from the ground up · A case study by Dammy Olayiwola</title>
 <meta name="x-claude-search" content="A long-form, interactive product design case study about the redesign of the Credit Direct mobile app and website. Readers scroll through chapters on the old app, the data, strategy, research, AI-made 3D assets, the new screens, team leadership, launch and credits. Bright sky-blue editorial pages with phone mock-ups, a before and after slider, tabs and charts.">
+<link rel="x-thumb" href="/credit-direct/img/og.jpg">
 <meta name="description" content="How the Credit Direct app went from a place people passed through to a place they keep their money. Design led by Damilola Olayiwola, mobile and web, live November 2026.">
 <meta property="og:title" content="Credit Direct, rebuilt from the ground up">
 <meta property="og:description" content="The story of the new Credit Direct app, from the first audit to launch. Mobile and web design led by Dammy Olayiwola.">
@@ -16,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400;500;600;700&family=Funnel+Display:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400;500;600;700&family=Funnel+Display:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;700&family=Epilogue:wght@500;700&family=Schibsted+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f4f6fa; --paper:#ffffff; --ink:#0b1220; --ink2:#3a4356; --mute:#6b7488; --line:#e3e7ef;
@@ -206,6 +207,67 @@ section{position:relative;padding:130px 0}
 .phase p{font-size:15px;color:var(--ink2)}
 @media(max-width:860px){.phases{grid-template-columns:1fr}.phase{border-right:0;border-bottom:1px solid var(--line)}}
 
+/* sketchbook + iterations + refs + fonts + ooa + tradeoffs */
+.sketches{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 28px 22px;margin:44px -28px 0;scrollbar-width:none}
+.sketches::-webkit-scrollbar{display:none}
+.sketches figure{flex:0 0 min(330px,74vw);scroll-snap-align:start}
+.sketches .pg{border-radius:14px;overflow:hidden;background:#efe9dc;box-shadow:0 18px 40px -20px rgba(6,26,68,.35);cursor:zoom-in;transform:rotate(var(--r,0deg));transition:transform .4s}
+.sketches .pg:hover{transform:rotate(0) translateY(-4px)}
+.sketches img{aspect-ratio:3/4;object-fit:cover;width:100%;filter:contrast(1.08) saturate(.8)}
+.sketches figcaption b{display:block;color:var(--ink);font-family:var(--h);font-size:16px;letter-spacing:-.02em;margin-bottom:2px}
+.iters{margin-top:60px}
+.iters .view{border-radius:var(--r);overflow:hidden;background:#2b2b2b;cursor:zoom-in}
+.iters .view img{width:100%;transition:opacity .3s}
+.refs{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-top:40px}
+.refs .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.refs .shots img{border-radius:14px;border:1px solid var(--line);cursor:zoom-in}
+.refs .moods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.refs .moods img{border-radius:14px;aspect-ratio:1;object-fit:cover;cursor:zoom-in}
+.refs .moods img:first-child{grid-column:span 2;aspect-ratio:16/10}
+@media(max-width:860px){.refs{grid-template-columns:1fr}.refs .shots{grid-template-columns:1fr 1fr}}
+.fonts{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px;margin-top:40px}
+.flist{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.flist button{padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:15px;transition:.2s}
+.flist button.out{color:var(--mute);text-decoration:line-through;text-decoration-color:#c7cfdf}
+.flist button.live{text-decoration:none;color:var(--ink)}
+.flist button.on{background:var(--ink);color:#fff;border-color:var(--ink);text-decoration:none}
+.flist button.win{border-color:var(--blue);color:var(--blue);text-decoration:none;font-weight:600}
+.flist button.win.on{background:var(--blue);color:#fff}
+.spec{border-radius:var(--r);background:linear-gradient(160deg,#0b5fd9,#062a6b);color:#fff;padding:32px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between}
+.spec .big{font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.03em;font-weight:700}
+.spec .amt{font-size:clamp(30px,3.4vw,44px);font-weight:500;letter-spacing:-.02em;margin-top:18px;font-variant-numeric:tabular-nums}
+.spec .copy{font-size:18px;color:#cfe0ff;margin-top:10px;font-weight:500}
+.spec .fmeta{font-size:13px;color:#9fb9ee;margin-top:22px;font-family:var(--b)}
+@media(max-width:860px){.fonts{grid-template-columns:1fr}}
+.stores{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:20px}
+.stores img{border-radius:16px;cursor:zoom-in}
+@media(max-width:860px){.stores{grid-template-columns:repeat(3,1fr)}}
+.ooa{display:grid;grid-template-columns:300px 1fr;gap:18px;margin-top:40px;align-items:start}
+.ooa .ph{border-radius:36px;overflow:hidden;box-shadow:0 0 0 8px #0b1220,0 40px 70px -30px rgba(6,26,68,.5);cursor:zoom-in}
+.ooa .side{display:grid;gap:18px}
+.ooa .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ooa .row2 .fig,.ooa .side>.fig{background:#111}
+@media(max-width:860px){.ooa{grid-template-columns:1fr}.ooa .ph{max-width:300px;margin:0 auto}.ooa .row2{grid-template-columns:1fr}}
+.trade{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:40px;align-items:start}
+.tcard{border-radius:var(--r);background:var(--paper);border:1px solid var(--line);padding:26px;cursor:pointer;transition:.25s;text-align:left;width:100%}
+.tcard .vs{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-family:var(--h);letter-spacing:-.02em}
+.tcard .vs b{font-size:21px}.tcard .vs i{font-style:normal;color:var(--mute);font-size:14px;font-family:var(--b)}
+.tcard .vs s{font-size:17px;color:var(--mute);text-decoration-color:#c0392b}
+.tcard .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s}
+.tcard .more>div{overflow:hidden}
+.tcard.open .more{grid-template-rows:1fr}
+.tcard .more p{font-size:15px;color:var(--ink2);margin-top:14px}
+.tcard .more p b{color:var(--ink)}
+.tcard .hint{font-size:13px;color:var(--blue);margin-top:12px}
+.tcard.open{border-color:var(--ink)}
+@media(max-width:760px){.trade{grid-template-columns:1fr}}
+.sage{margin-top:40px;display:grid;gap:0;border-top:1px solid var(--line)}
+.sage div{display:grid;grid-template-columns:60px 1fr 1.2fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.sage em{font-style:normal;font-family:var(--h);font-weight:700;color:var(--blue);font-size:15px}
+.sage b{font-family:var(--h);font-size:clamp(20px,2.2vw,28px);letter-spacing:-.03em;line-height:1.1}
+.sage p{font-size:16px;color:var(--ink2)}
+@media(max-width:760px){.sage div{grid-template-columns:1fr;gap:8px}}
+
 /* figure */
 figure{margin:0}
 .fig{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--paper);cursor:zoom-in}
@@ -372,7 +434,7 @@ footer a.link{color:#fff;text-underline-offset:4px}
 <header class="bar" id="bar">
   <a class="me" href="https://madebydammy.xyz">Dammy<span>.</span></a>
   <nav class="chap" id="chap">
-    <a href="#before">Before</a><a href="#data">The data</a><a href="#strategy">Strategy</a><a href="#research">Research</a><a href="#craft">Craft</a><a href="#product">The app</a><a href="#lead">Leading</a><a href="#impact">Impact</a><a href="#credits">Credits</a>
+    <a href="#before">Before</a><a href="#data">The data</a><a href="#strategy">Strategy</a><a href="#research">Research</a><a href="#process">Process</a><a href="#craft">Craft</a><a href="#product">The app</a><a href="#lead">Leading</a><a href="#impact">Impact</a><a href="#credits">Credits</a>
   </nav>
   <button class="share" data-share>Share</button>
 </header>
@@ -557,7 +619,7 @@ footer a.link{color:#fff;text-underline-offset:4px}
       </div>
       <div>
         <p class="lede" style="margin-top:10px">Nigerian fintech moves fast, and guessing is expensive. So one of my first moves was to get <b>11:FS Pulse</b> for the design team.</p>
-        <p style="margin-top:18px;color:var(--ink2)">Pulse is a library of real, logged-in journeys from banks and fintechs around the world, recorded screen by screen. It let us study how the best products handle onboarding, transfers, savings, lending and failure before we drew anything. The flows and screens we studied there shaped design decisions across the whole app.</p>
+        <p style="margin-top:18px;color:var(--ink2)">Pulse is a library of real, logged-in journeys from banks and fintechs around the world, recorded screen by screen. It let us study how the best products handle onboarding, transfers, savings, lending and failure before we drew anything. The flows and screens we studied there shaped design decisions across the whole app. Mobbin filled in the gaps with patterns from the best consumer apps outside finance.</p>
       </div>
     </div>
     <div class="pulse">
@@ -570,6 +632,55 @@ footer a.link{color:#fff;text-underline-offset:4px}
       <div><b>Savings and yield</b>How to explain returns honestly and make goals feel real</div>
       <div><b>Lending</b>Offers, full costs and repayment views people actually understand</div>
     </div>
+    <div class="refs reveal">
+      <div>
+        <div class="lab" style="margin-bottom:12px">Pulled from 11:FS Pulse into our Figma workspace</div>
+        <div class="shots">
+          <img src="/credit-direct/img/p-nubank.webp" alt="Nubank transfer confirmation, from 11:FS Pulse" data-zoomimg loading="lazy">
+          <img src="/credit-direct/img/p-varo.webp" alt="Varo dashboard with borrowing and credit score, from 11:FS Pulse" data-zoomimg loading="lazy">
+          <img src="/credit-direct/img/p-current.webp" alt="Current dashboard with savings pods and credit journey, from 11:FS Pulse" data-zoomimg loading="lazy">
+          <img src="/credit-direct/img/p-revolut.webp" alt="Revolut scheduling a payment, from 11:FS Pulse" data-zoomimg loading="lazy">
+        </div>
+        <figure style="margin-top:10px"><div class="fig" data-zoom style="background:#3a3a3a"><img src="/credit-direct/img/j-11fs.webp" alt="Figma workspace with 11:FS Pulse journeys from Nubank, Varo, Current and Revolut next to our own transfer and receipt screens" loading="lazy"></div><figcaption>The Dashboard and Wallets workspace: real journeys from Nubank, Varo, Current and Revolut, sitting right next to our own transfer, scheduling and receipt screens.</figcaption></figure>
+      </div>
+      <div>
+        <div class="lab" style="margin-bottom:12px">The moodboard for the 3D language</div>
+        <div class="moods">
+          <img src="/credit-direct/img/mb-1.webp" alt="3D card and logo reference" data-zoomimg loading="lazy">
+          <img src="/credit-direct/img/mb-2.webp" alt="Glassy blue 3D wifi icon reference" data-zoomimg loading="lazy">
+          <img src="/credit-direct/img/mb-3.webp" alt="Glassy card with floating coins reference" data-zoomimg loading="lazy">
+        </div>
+        <p style="font-size:14px;color:var(--mute);margin-top:12px">Glass, depth and soft light: the references that pointed us toward tactile 3D instead of flat icons.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="split reveal">
+      <div>
+        <div class="chapno"><em>05</em><span class="lab">The process</span></div>
+        <h2>Pen first. <span class="serif">Pixels later.</span></h2>
+      </div>
+      <div>
+        <p class="lede" style="margin-top:10px">Before Figma, there was a notebook. Every big idea in the new app started as a scribble: where the balance lives, what goes above the fold, where CLARA sits, and how a transfer should feel.</p>
+        <p style="margin-top:18px;color:var(--ink2)">Sketching kept the arguments cheap. We could throw away ten home screens in an afternoon, and nobody got attached to a pixel. These are the real pages, unedited.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="sketches" id="sketches"></div>
+    <div class="galnav"><button data-sk="-1" aria-label="Previous sketch">←</button><button data-sk="1" aria-label="Next sketch">→</button></div>
+
+    <div class="iters reveal">
+      <div class="lab">From paper to pixels</div>
+      <h3 style="margin-top:12px;max-width:820px">The home screen alone went through dozens of versions. Here are three rounds of them.</h3>
+      <div class="tabs" id="itabs"></div>
+      <div class="view" data-zoom><img id="iimg" src="/credit-direct/img/j-explore.webp" alt="" loading="lazy"></div>
+      <p class="cap" id="icap" style="text-align:left"></p>
+    </div>
   </div>
 </section>
 
@@ -578,7 +689,7 @@ footer a.link{color:#fff;text-underline-offset:4px}
   <div class="wrap">
     <div class="split reveal">
       <div>
-        <div class="chapno"><em>05</em><span class="lab">Visual language and craft</span></div>
+        <div class="chapno"><em>06</em><span class="lab">Visual language and craft</span></div>
         <h2>From dull <span class="serif">to unmistakable.</span></h2>
       </div>
       <div>
@@ -587,6 +698,17 @@ footer a.link{color:#fff;text-underline-offset:4px}
       </div>
     </div>
     <figure class="reveal" style="margin-top:50px"><div class="fig" data-zoom><img src="/credit-direct/img/lab-new.webp" alt="Asset set exploration: yellow bloom, green arrow, orange dome, blue asterisk, dark leaf and green sprout above six app screens using them" loading="lazy"></div><figcaption>The Design Lab: testing each asset family across sign-in, onboarding, home, Yield and Loans before anything shipped.</figcaption></figure>
+
+    <div class="reveal" style="margin-top:100px">
+      <div class="lab">Type</div>
+      <h3 style="margin-top:12px;max-width:820px">Museo Sans to Onest: the smallest decision that took the longest.</h3>
+      <p style="margin-top:16px;color:var(--ink2);max-width:780px">The old app ran on Museo Sans. It was friendly, but it felt dated next to the new visual language, and it was a licensed face that had to work on the app and the website at once. So we ran a proper audition. Each candidate replaced the old type on the same real screens in our Font Lab: the More tab, the card splash and the password screen. Then we judged it where money lives: big balances, small labels and long numbers.</p>
+      <p style="margin-top:12px;color:var(--ink2);max-width:780px">Onest won. It's open source, so it works across mobile and web without a licence headache. Its numbers stay clear at small sizes, and it's warm enough to feel human without looking casual about your money. Tap a face to see it on a money moment. The ones crossed out are the ones that lost.</p>
+    </div>
+    <div class="fonts reveal">
+      <div><div class="flist" id="flist"></div><p style="font-size:13px;color:var(--mute);margin-top:14px">Shown live where the font is freely available on the web. The licensed faces were tested in Figma.</p></div>
+      <div class="spec" id="spec"><div><div class="big">Tap. Pay. Go.</div><div class="amt">₦2,000,000.00</div><div class="copy">Your transfer to Tolu is on its way. We'll tell you the moment it lands.</div></div><div class="fmeta" id="fmeta"></div></div>
+    </div>
 
     <div class="reveal" style="margin-top:100px">
       <div class="lab">Made with Magnific</div>
@@ -617,7 +739,7 @@ footer a.link{color:#fff;text-underline-offset:4px}
   <div class="wrap">
     <div class="split reveal">
       <div>
-        <div class="chapno"><em>06</em><span class="lab">The new app</span></div>
+        <div class="chapno"><em>07</em><span class="lab">The new app</span></div>
         <h2>Same company. <span class="serif">A completely new feeling.</span></h2>
       </div>
       <div>
@@ -637,6 +759,15 @@ footer a.link{color:#fff;text-underline-offset:4px}
       <figure><div class="fig" data-zoom><img src="/credit-direct/img/f-security.webp" alt="Bank-grade security and 24/7 AI support, trusted by 500,000+ Nigerians" loading="lazy"></div></figure>
     </div>
     <div class="galnav"><button data-g="-1" aria-label="Previous">←</button><button data-g="1" aria-label="Next">→</button></div>
+    <div class="stores reveal">
+      <img src="/credit-direct/img/st1.webp" alt="App Store screen: Meet the all-new Credit Direct app" data-zoomimg loading="lazy">
+      <img src="/credit-direct/img/st2.webp" alt="App Store screen: All your financial needs in one place" data-zoomimg loading="lazy">
+      <img src="/credit-direct/img/st3.webp" alt="App Store screen: Free bank transfers. Instant bill payments." data-zoomimg loading="lazy">
+      <img src="/credit-direct/img/st4.webp" alt="App Store screen: Put your wealth growth on autopilot" data-zoomimg loading="lazy">
+      <img src="/credit-direct/img/st5.webp" alt="App Store screen: Cash on demand, up to 5 million naira" data-zoomimg loading="lazy">
+      <img src="/credit-direct/img/st6.webp" alt="App Store screen: Expand your power in the More tab" data-zoomimg loading="lazy">
+    </div>
+    <p class="cap">The App Store set, from the same 3D assets and system. The wide versions above went to Google Play and the web.</p>
 
     <div class="phonex reveal">
       <div>
@@ -645,6 +776,22 @@ footer a.link{color:#fff;text-underline-offset:4px}
         <div class="ptabs" id="ptabs"></div>
       </div>
       <div class="phone"><div class="scr" id="pscr"></div></div>
+    </div>
+
+    <div class="reveal" style="margin-top:110px">
+      <div class="lab">Beyond the app</div>
+      <h3 style="margin-top:12px;max-width:820px">The best experience is sometimes the one you never have to open.</h3>
+      <p style="margin-top:16px;color:var(--ink2);max-width:780px">Most money moments are tiny: check a balance, buy airtime, send something back. So we designed a home screen widget that does the common tasks without opening the app, and wrote the rules engineering needed to build it right. We also gave the app icon itself a refresh, exploring glass, ice, night and texture before the team picked a shortlist.</p>
+    </div>
+    <div class="ooa reveal">
+      <div class="ph" data-zoom><img src="/credit-direct/img/o-ooa.webp" alt="iPhone home screen with the Credit Direct widget showing balance, Start a Yield, Buy Airtime, Get a Loan and Transfer Money" loading="lazy"></div>
+      <div class="side">
+        <div class="row2">
+          <figure><div class="fig" data-zoom><img src="/credit-direct/img/o-comp.webp" alt="Widget components in small, medium and large sizes, in light and dark" loading="lazy"></div><figcaption>Widget sizes, states and components.</figcaption></figure>
+          <figure><div class="fig" data-zoom style="background:#fff"><img src="/credit-direct/img/o-widget.webp" alt="Widget rules: long press to choose up to four tasks, opens straight into the app, authentication only at the point of payment" loading="lazy"></div><figcaption>The rules: long press to choose up to four tasks, and ask for authentication only when money actually moves.</figcaption></figure>
+        </div>
+        <figure><div class="fig" data-zoom style="background:#3a3a3a"><img src="/credit-direct/img/o-icons.webp" alt="Five app icon explorations: classic blue, ice, glowing night, matte night and halftone texture" loading="lazy"></div><figcaption>App icon explorations, with Praise's shortlist among them.</figcaption></figure>
+      </div>
     </div>
 
     <div class="shipped reveal">
@@ -695,7 +842,7 @@ footer a.link{color:#fff;text-underline-offset:4px}
   <div class="wrap">
     <div class="split reveal">
       <div>
-        <div class="chapno"><em>07</em><span class="lab">How I led it</span></div>
+        <div class="chapno"><em>08</em><span class="lab">How I led it</span></div>
         <h2 style="color:#fff">Hands on the pixels. <span class="serif" style="color:var(--sun)">Eyes on the system.</span></h2>
       </div>
       <div>
@@ -719,7 +866,7 @@ footer a.link{color:#fff;text-underline-offset:4px}
   <div class="wrap">
     <div class="split reveal">
       <div>
-        <div class="chapno"><em>08</em><span class="lab">Launch and impact</span></div>
+        <div class="chapno"><em>09</em><span class="lab">Launch and impact</span></div>
         <h2>Live. <span class="serif">And early days, on purpose.</span></h2>
       </div>
       <div>
@@ -765,7 +912,7 @@ footer a.link{color:#fff;text-underline-offset:4px}
 <section class="sky" id="credits">
   <div class="wrap">
     <div class="reveal">
-      <div class="chapno"><em>09</em><span class="lab">Credits</span></div>
+      <div class="chapno"><em>10</em><span class="lab">Credits</span></div>
       <h2>Nobody ships an app <span class="serif">alone.</span></h2>
       <p class="lede" style="margin-top:24px">The new Credit Direct app exists because these people argued, built, reviewed and cared. Thank you.</p>
     </div>
@@ -779,15 +926,22 @@ footer a.link{color:#fff;text-underline-offset:4px}
       <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.creditdirectmobile.ng.cdlMobileApp" target="_blank" rel="noopener">Google Play</a>
     </div>
 
+    <div class="reveal" style="margin-top:120px">
+      <div class="lab">Trade-offs</div>
+      <h3 style="margin-top:12px;max-width:820px">Every good product is a list of things you chose not to do. These are ours.</h3>
+      <p style="margin-top:14px;color:var(--ink2);max-width:760px">Tap one to see what it cost and why we'd make the same call again.</p>
+    </div>
+    <div class="trade" id="trade"></div>
+
     <div class="reveal" style="margin-top:110px">
       <div class="lab">What I'm taking with me</div>
-      <div class="lessons">
-        <div class="card"><b>Find the real leak before you redesign the bucket.</b><p>Everyone assumed the app needed more features. The data said people never got far enough to use the ones we had.</p></div>
-        <div class="card"><b>Trust is a design material.</b><p>Clear states, honest copy and visible next steps did more for confidence than any single feature could.</p></div>
-        <div class="card"><b>AI is a studio, if you direct it.</b><p>Magnific gave a small team a full illustration studio. The taste, the family and the "no, softer" still had to come from us.</p></div>
-      </div>
+      <h3 style="margin-top:12px;max-width:820px">Seven things this project taught me, in plain words.</h3>
+    </div>
+    <div class="sage reveal" id="sage"></div>
+    <div class="reveal">
       <div class="lab" style="margin-top:50px">Already in motion</div>
       <div class="next"><span>Dark mode</span><span>Rewards and activation</span><span>Out-of-app experiences</span><span>Wearables</span><span>Gamified credit progress</span><span>Cross-selling across Yield, Loans and cards</span></div>
+    </div>
     </div>
   </div>
 </section>
@@ -933,6 +1087,53 @@ const lt=$('#leadtabs'),lg=$('#leadgrid');
 Object.keys(L).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k+' · '+L[k].length;b.onclick=()=>setL(k);lt.appendChild(b)});
 function setL(k){$$('button',lt).forEach(b=>b.classList.toggle('on',b.textContent.startsWith(k)));lg.innerHTML=L[k].map((x,i)=>`<div style="animation-delay:${i*50}ms">${x[0]}<small>${x[1]}</small></div>`).join('')}
 setL('Solo');
+
+/* sketches */
+const SK=[['sk8','Credit First, take one','Wallets in a row, a promotions and notifications channel, then top bills. Everything a borrower checks, in one glance.','-1.2deg'],
+ ['sk7','Credit First, take two','Overdraft, loan and Yield balances side by side, with a clear line between information, promotions and tasks.','1deg'],
+ ['sk6','CLARA moves up','The credit area home: CLARA in the top bar, Lifestyle balance with Yield, Loans and Cards one tap away.','-.8deg'],
+ ['sk5','Mapping the credit menu','Transfers, bills, account and credit as the four doors, with every credit action and Bank Monitor mapped out.','1.2deg'],
+ ['sk3','Send money, with a second opinion','Bank Monitor sits right beside the bank field, so you check a bank\'s health before you send.','-1deg'],
+ ['sk2','Free up the home','One floating button for send money, fund wallet and "use CLARA AI", and a tab bar you can swipe.','.8deg'],
+ ['sk1','First passes','Wallet and savings side by side, quick bills, then promotions and history. Where it all began.','-1.4deg'],
+ ['sk4','The principles page','Timeless, clean, intuitive, and trust above all: in the copy, the error states and the use of colour.','1deg']];
+const skw=$('#sketches');skw.innerHTML=SK.map(k=>`<figure><div class="pg" style="--r:${k[3]}" data-zoom><img src="/credit-direct/img/${k[0]}.webp" alt="Notebook sketch: ${k[1]}" loading="lazy"></div><figcaption><b>${k[1]}</b>${k[2]}</figcaption></figure>`).join('');
+$$('[data-sk]').forEach(b=>b.onclick=()=>skw.scrollBy({left:(+b.dataset.sk)*350,behavior:'smooth'}));
+
+/* iterations */
+const IT=[['Dashboard explorations','j-explore','Full view and screen view side by side, four directions for how much a home screen should hold.'],
+ ['Other explorations','j-other','Balances, notifications, quick access and transactions, reshuffled until the order matched how people actually use money.'],
+ ['Old to new, then CLARA','j-md','Old on the left, new on the right. Interest that disappears once it is no longer relevant, and finally CLARA moving into the top bar.']];
+const it=$('#itabs');IT.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x[0];b.onclick=()=>setI(i);it.appendChild(b)});
+function setI(i){$$('button',it).forEach((b,j)=>b.classList.toggle('on',i===j));const im=$('#iimg');im.style.opacity=.2;im.src=`/credit-direct/img/${IT[i][1]}.webp`;im.alt=IT[i][0];im.onload=()=>im.style.opacity=1;$('#icap').textContent=IT[i][2]}
+setI(0);
+
+/* fonts */
+const F=[['Museo Sans',0,'Where we started: the old app\'s face'],['Pliant',0],['Nacelle',0],['Neulis',0],['Geomanist',0],['Aileron',0],['Visuelt Pro',0],['TT Norms Pro',0],['Strichpunkt Sans',0],['Open Sauce Sans',0],['Schibsted Grotesk',1],['Epilogue',1],['Onest',2,'The winner']];
+const fl=$('#flist');F.forEach((f,i)=>{const b=document.createElement('button');b.textContent=f[0];b.className=f[1]===2?'win':(f[1]===1?'live out':'out');b.onclick=()=>setF(i);fl.appendChild(b)});
+function setF(i){const f=F[i];$$('button',fl).forEach((b,j)=>b.classList.toggle('on',i===j));const live=f[1]>0||f[0]==='Museo Sans';$('#spec').style.fontFamily=`"${f[0]}",${f[1]>0?'system-ui':'system-ui'},sans-serif`;$('#fmeta').textContent=f[0]+(f[2]?' · '+f[2]:'')+(f[1]===0?' · tested in Figma, shown here in a stand-in face':'')}
+setF(F.length-1);
+
+/* trade-offs */
+const TR=[['A phased rollout','A big-bang launch','It cost us the big reveal moment and stretched launch over months.','When the whole point is trust, you don\'t gamble it on day one. Each phase taught us something before the next group arrived.'],
+ ['Show value before KYC','Push verification first','Some people would look around and never verify. That felt risky to a lending business.','A blurred home screen asked for trust before earning any. Showing people what they were signing up for made verification feel worth it.'],
+ ['One system for mobile and web','Optimising each on its own','A few web patterns are a little less clever than they could be.','One language means one brand, half the maintenance, and engineers who build faster because the parts already exist.'],
+ ['A calmer home screen','A feature on every tile','Some teams lost a prime spot for their product.','The home is a promise, not a parking lot. Tasks that change with the customer did more for every product than fixed tiles ever did.'],
+ ['AI-made 3D assets','A traditional illustration studio','Keeping a family consistent took real discipline and a lot of "no, softer".','We got a studio\'s range at a startup\'s speed, and every asset could change the same week a screen did.'],
+ ['Onest over Museo Sans','Keeping the type everyone knew','Every screen had to be checked again, and some numbers reflowed.','The right type is felt on every screen for years. A few weeks of QA was a fair price.'],
+ ['Dark mode rules first, shipping later','Shipping dark mode at launch','People who wanted it at launch had to wait.','A rushed dark mode breaks trust in a money app quickly. Doing the behaviour, restrictions and asset rules first means it lands properly.']];
+const tr=$('#trade');tr.innerHTML=TR.map((t,i)=>`<button class="tcard" aria-expanded="false"><div class="vs"><b>${t[0]}</b><i>over</i><s>${t[1]}</s></div><div class="more"><div><p><b>What it cost:</b> ${t[2]}</p><p><b>Why it was right:</b> ${t[3]}</p></div></div><div class="hint">Tap to open</div></button>`).join('');
+$$('.tcard',tr).forEach(c=>c.onclick=()=>{const o=c.classList.toggle('open');c.setAttribute('aria-expanded',o);$('.hint',c).textContent=o?'Tap to close':'Tap to open'});
+
+/* lessons */
+const SG=[['Confidence is the product.','In fintech, people don\'t leave because a feature is missing. They leave because they\'re not sure what will happen to their money. Design for certainty first.'],
+ ['Find the real leak before you redesign the bucket.','Everyone assumed we needed more features. The data said people never got far enough to use the ones we had.'],
+ ['The screen after "you\'re verified" matters most.','It is the moment a sign-up becomes a customer or a tourist. Give people a win right there.'],
+ ['Words are interface.','"Quick returns" next to a yearly rate is not a copy issue. It\'s a trust issue. Treat copy with the same care as pixels.'],
+ ['Design the bad days.','Failed transfers, slow banks and empty states are where trust is won or lost. The happy path is just the brochure.'],
+ ['AI scales output. Taste still has to be human.','The tools gave a small team a huge range. Deciding what belongs in the family is still the job.'],
+ ['Leading design is removing ambiguity.','The best thing I did for the team wasn\'t a screen. It was clear workflows, shared mental models and guard rails, so good decisions happened without me in the room.']];
+$('#sage').innerHTML=SG.map((g,i)=>`<div><em>${String(i+1).padStart(2,'0')}</em><b>${g[0]}</b><p>${g[1]}</p></div>`).join('');
 
 /* team */
 const D=[['Damilola Olayiwola','Product Design Lead, mobile and web. Strategy, design system, the new app and website',1],['Praise Alabi','Product Designer. Defined and built the design system with me, the most hands-on'],['Martha Adeleke','Product Designer. Design system work'],['Kehinde Orugun','Product Designer, design team']];
