@@ -873,10 +873,14 @@ a.ix-r:hover .arr{transform:translate(2px,-2px)}
 .pv-b{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--pill-line);font-size:12px;color:var(--white);white-space:nowrap;text-decoration:none;transition:border-color .25s,color .25s}
 .pv-b.ic{width:30px;padding:0;justify-content:center}.pv-b svg{width:13px;height:13px}
 .pv-b:hover{border-color:var(--orange-02);color:var(--orange-02)}
-.pv-vp{position:relative;flex:1;aspect-ratio:16/10;max-height:calc(100vh - 150px);min-height:280px;overflow:hidden;background:var(--card)}
+.pv-vp{--pvp:clamp(20px,5.6vw,96px);position:relative;flex:1;aspect-ratio:16/10;max-height:calc(100vh - 150px);min-height:300px;overflow:hidden;padding:var(--pvp);
+  background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--orange-02) 9%,transparent),transparent 62%),radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 11%,transparent) 1px,transparent 0) 0 0/20px 20px,var(--card)}
+.pv-scr{position:absolute;overflow:hidden;border-radius:12px;background:#fff;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent),0 30px 70px -28px rgba(0,0,0,.7),0 10px 24px -12px rgba(0,0,0,.45)}
+.pv-scr .pv-f{position:absolute;left:0;top:0}
 .pv.still .pv-vp{max-height:none}
-.pv-vp>img,.pv-poster>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left}
-.pv-poster{position:absolute;inset:0;transition:opacity .6s var(--ease)}
+.pv-vp>img{position:absolute;inset:var(--pvp);width:calc(100% - 2*var(--pvp));height:calc(100% - 2*var(--pvp));object-fit:cover;object-position:top center;border-radius:12px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent),0 30px 70px -28px rgba(0,0,0,.7)}
+.pv-poster>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left}
+.pv-poster{position:absolute;inset:var(--pvp);overflow:hidden;border-radius:12px;transition:opacity .6s var(--ease);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent),0 30px 70px -28px rgba(0,0,0,.7)}
 .pv-poster::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,transparent 30%,rgba(0,0,0,.55) 100%)}
 .pv-go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:flex;align-items:center;gap:14px;padding:12px 22px 12px 12px;border-radius:999px;background:rgba(10,10,10,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);color:#fff;text-align:left;transition:transform .6s var(--ease),background .3s}
 .pv-go:hover{transform:translate(-50%,-50%) scale(1.04);background:rgba(10,10,10,.85)}
@@ -886,10 +890,12 @@ a.ix-r:hover .arr{transform:translate(2px,-2px)}
 .pv-go b{display:block;font-weight:500;font-size:15px;letter-spacing:-.02em}
 .pv-go small{display:block;font-size:12px;color:rgba(255,255,255,.65)}
 .pv-f{position:absolute;border:0;background:#fff;transform-origin:0 0;opacity:0;transition:opacity .5s}
+.pv-scr{opacity:0;transform:translateY(8px) scale(.985);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.pv.live .pv-scr{opacity:1;transform:none}
 .pv.live .pv-f{opacity:1}
 .pv.live .pv-poster,.pv.loading .pv-go{opacity:0;pointer-events:none}
 .pv.loading .pv-vp::after{content:"Starting the prototype…";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:13px;color:#fff;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.6)}
-.pv:fullscreen{border-radius:0;border:0}.pv:fullscreen .pv-vp{aspect-ratio:auto;max-height:none}
+.pv:fullscreen{border-radius:0;border:0}.pv:fullscreen .pv-vp{aspect-ratio:auto;max-height:none;padding:0}.pv:fullscreen .pv-scr{border-radius:0;box-shadow:none}
 .pv:fullscreen [data-pv-full],.pv:fullscreen .pv-seg{display:none}
 
 /* homepage showcase */
@@ -932,7 +938,7 @@ a.ix-r:hover .arr{transform:translate(2px,-2px)}
   .pv-seg,.pv-acts [data-pv-full]{display:none}
   .pv-url{display:none}
   .pv-vp{aspect-ratio:4/3}
-  .pv-go{padding:10px 16px 10px 10px}.pv-go small{display:none}
+  .pv-go{padding:8px 16px 8px 8px;gap:10px}.pv-go small{display:none}.pv-go b{font-size:13px;white-space:nowrap}.pv-play{width:34px;height:34px}
   .pe-cap{flex-direction:column;gap:8px}
   .pe-pager{display:none}
 }
@@ -1968,12 +1974,28 @@ function PView(d, opts = {}){
       <button type="button" class="pv-go" data-pv-go><span class="pv-play">${PLAY_IC}</span><span><b>Launch the live prototype</b><small>${pSize(d)} · runs in your browser · click anything</small></span></button></div></div></figure>`;
 }
 const pvObs = new ResizeObserver(es => es.forEach(e => pvFit(e.target.closest(".pv"))));
+new MutationObserver(() => document.querySelectorAll(".pv[data-pv] .pv-vp:not([data-o])").forEach(vp => { vp.dataset.o = 1; pvObs.observe(vp); pvFit(vp.closest(".pv")); })).observe(document.body, {childList:true, subtree:true});
+/* The prototype sits as a framed screen on a padded stage. Fit: the real 1440 × 900 layout, scaled into the
+   space inside the padding. Responsive: the frame fills that space. Full screen: no padding, no frame. */
 function pvFit(pv){
-  if(!pv) return; const f = pv.querySelector("iframe"); if(!f) return;
-  const vp = pv.querySelector(".pv-vp"), d = PROTOS[PROTO[pv.dataset.pv]];
-  if(pv.dataset.mode === "resp" || document.fullscreenElement === pv){ f.style.cssText = "width:100%;height:100%;transform:none;left:0;top:0"; return; }
-  const W = vp.clientWidth, H = vp.clientHeight, s = Math.min(W / d.vw, H / d.vh);
-  f.style.cssText = `width:${d.vw}px;height:${d.vh}px;transform:scale(${s});left:${(W - d.vw*s)/2}px;top:${(H - d.vh*s)/2}px`;
+  if(!pv) return; const f = pv.querySelector("iframe");
+  const poster = pv.querySelector(".pv-poster");
+  if(poster && pv.dataset.pv){   // the cover takes the exact box the live screen will take
+    const vp = pv.querySelector(".pv-vp"), d = PROTOS[PROTO[pv.dataset.pv]], P = parseFloat(getComputedStyle(vp).paddingLeft) || 0;
+    const W = vp.clientWidth - 2*P, H = vp.clientHeight - 2*P, k = Math.min(W / d.vw, H / d.vh), w = d.vw*k, h = d.vh*k;
+    poster.style.cssText = `left:${P + (W - w)/2}px;top:${P + (H - h)/2}px;width:${w}px;height:${h}px`;
+  }
+  if(!f) return;
+  const vp = pv.querySelector(".pv-vp"), scr = f.parentNode, d = PROTOS[PROTO[pv.dataset.pv]];
+  const full = document.fullscreenElement === pv, P = full ? 0 : parseFloat(getComputedStyle(vp).paddingLeft) || 0;
+  const W = vp.clientWidth - 2*P, H = vp.clientHeight - 2*P;
+  if(full || pv.dataset.mode === "resp"){
+    scr.style.cssText = `left:${P}px;top:${P}px;width:${W}px;height:${H}px`;
+    f.style.cssText = "width:100%;height:100%;transform:none"; return;
+  }
+  const s = Math.min(W / d.vw, H / d.vh), w = d.vw*s, h = d.vh*s;
+  scr.style.cssText = `left:${P + (W - w)/2}px;top:${P + (H - h)/2}px;width:${w}px;height:${h}px`;
+  f.style.cssText = `width:${d.vw}px;height:${d.vh}px;transform:scale(${s})`;
 }
 function pvLaunch(pv){
   if(!pv || pv.querySelector("iframe")) return;
@@ -1982,7 +2004,8 @@ function pvLaunch(pv){
   const vp = pv.querySelector(".pv-vp"), f = document.createElement("iframe");
   f.title = d.short + ", live prototype"; f.src = d.src; f.setAttribute("sandbox", "allow-scripts allow-forms allow-modals allow-popups allow-downloads");
   f.setAttribute("referrerpolicy", "no-referrer"); f.className = "pv-f";
-  pv.classList.add("loading"); vp.appendChild(f); pvFit(pv); pvObs.observe(vp);
+  const scr = document.createElement("div"); scr.className = "pv-scr"; scr.appendChild(f);
+  pv.classList.add("loading"); vp.appendChild(scr); pvFit(pv); pvObs.observe(vp);
   f.addEventListener("load", () => { pv.classList.remove("loading"); pv.classList.add("live"); }, {once:true});
 }
 function wirePV(scope = document){
