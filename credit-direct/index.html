@@ -1179,9 +1179,9 @@ const L=[['Confidence is the product.','People leave when they are unsure what h
 $('#les').innerHTML=L.map((l,i)=>`<div class="tap"><em>L.0${i+1}</em><b>${l[0]}</b><p>${l[1]}</p></div>`).join('');
 
 /* team */
-const D=[['Damilola Olayiwola','Design lead, mobile and web',1],['Praise Alabi','Supporting designer'],['Martha Adeleke','Design team'],['Kehinde Orugun','Design team']];
+const D=[['Damilola Olayiwola','Design lead, mobile and web',1],['Praise Alabi','Supporting designer',0,'https://www.linkedin.com/in/praise-gbolahan-alabi-b1607b151/'],['Martha Adeleke','Design team',0,'https://www.linkedin.com/in/martha-adeleke'],['Kehinde Orugun','Design team']];
 const T=[['Nifemi Oluboyede','Chief Product Officer'],['Grace Samuel','Head of Product'],['Anechile Okoaye','Technical Product Manager'],['Abimbola Bajomo','Technical Product Manager'],['Afolabi Odurinde','Mobile Developer'],['Osayi Akoko','Mobile Developer'],['Akinbode Abitogun','Web Frontend Developer']];
-const card=p=>`<div class="${p[2]?'ld':''}"><b>${p[0]}</b><span>${p[1]}</span></div>`;
+const card=p=>`<div class="${p[2]?'ld':''}"><b>${p[3]?`<a href="${p[3]}" target="_blank" rel="noopener" style="text-decoration:none">${p[0]} <span style="display:inline;font-size:12px;color:#8d8d8d">in ↗</span></a>`:p[0]}</b><span>${p[1]}</span></div>`;
 $('#td').innerHTML=D.map(card).join('');$('#tp2').innerHTML=T.map(card).join('')+'<div></div>';
 
 /* ===== scroll animation system ===== */
