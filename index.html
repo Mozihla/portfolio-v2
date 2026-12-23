@@ -1466,6 +1466,7 @@ function Header(active){
   return `<header class="hdr">
     <a class="brand" href="#home" aria-label="Dammy Olayiwola, home"><span class="mk">${Mark()}</span><span class="nm"><span>Dammy Olayiwola</span><span class="rl">· Product Designer</span></span></a>
     <div class="hr"><nav class="nav" aria-label="Main">${items}<a href="#contact" class="c">Contact</a></nav>
+    <button class="snd-t" type="button" data-sound aria-label="Turn interface sound on"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
     <button class="theme-t" type="button" data-theme-toggle aria-label="Switch to ${document.documentElement.dataset.theme === "light" ? "dark" : "light"} mode"><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z"/></svg><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg></button>
     <button class="menu-t" type="button" data-menu aria-expanded="false" aria-controls="mnav">Menu</button></div>
   </header>
@@ -2274,6 +2275,117 @@ initLenis();
 render();
 syncVis();
 
+</script>
+<!-- sound + motion layer (sound-motion branch) -->
+<style>
+.snd-t{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--ink-2,#adadad);background:none;border:0;cursor:pointer;transition:color .25s,background .25s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.snd-t:hover{color:var(--white)}.snd-t:active{transform:scale(.9)}
+.snd-t .bars{display:flex;align-items:center;gap:2px;height:14px}
+.snd-t .bars i{width:2px;height:4px;border-radius:2px;background:currentColor}
+html.sfx .snd-t{color:var(--orange-02,#f16001)}
+html.sfx .snd-t .bars i{animation:sfxEq 1s ease-in-out infinite}
+html.sfx .snd-t .bars i:nth-child(2){animation-delay:-.4s}html.sfx .snd-t .bars i:nth-child(3){animation-delay:-.7s}html.sfx .snd-t .bars i:nth-child(4){animation-delay:-.2s}
+@keyframes sfxEq{0%,100%{height:4px}50%{height:13px}}
+.sm-prog{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--orange-02,#f16001);z-index:9999;pointer-events:none;opacity:0;transition:opacity .3s}
+.sm-prog.on{opacity:1}
+.feat .media{transition:transform .7s cubic-bezier(.16,1,.3,1);transform-style:preserve-3d;will-change:transform}
+.sm-keys{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:color-mix(in srgb,var(--black,#000) 55%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.sm-keys.on{opacity:1;pointer-events:auto}
+.sm-keys>div{width:min(360px,100% - 32px);padding:22px;border-radius:16px;background:var(--card,#0e0e0e);border:1px solid var(--line,#1c1c1c);color:var(--ink-2,#adadad);font-size:14px;transform:scale(.96);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.sm-keys.on>div{transform:none}
+.sm-keys h4{font-size:15px;font-weight:500;color:var(--white);margin:0 0 12px}
+.sm-keys p{display:flex;justify-content:space-between;gap:12px;margin:0;padding:7px 0;border-top:1px solid var(--line,#1c1c1c)}
+.sm-keys kbd{font:11px ui-monospace,Menlo,monospace;padding:1px 6px;border:1px solid var(--pill,#262626);border-radius:4px;color:var(--white)}
+.sm-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;padding:9px 15px;border-radius:999px;background:var(--white);color:var(--black,#000);font-size:13.5px;z-index:10001;pointer-events:none;transition:all .45s cubic-bezier(.34,1.56,.64,1)}
+.sm-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (hover:none){.feat .media{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.feat .media{transform:none!important}.snd-t .bars i{animation:none!important}}
+</style>
+<div class="sm-prog" aria-hidden="true"></div>
+<div class="sm-keys" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div>
+  <h4>Keyboard</h4>
+  <p>Sound on or off <kbd>S</kbd></p>
+  <p>Light or dark <kbd>T</kbd></p>
+  <p>Selected work, index, engineering <kbd>1 · 2 · 3</kbd></p>
+  <p>Next case study <kbd>N</kbd></p>
+  <p>Back <kbd>Esc</kbd></p>
+  <p>This sheet <kbd>?</kbd></p>
+</div></div>
+<div class="sm-toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const RMq = matchMedia("(prefers-reduced-motion: reduce)"), de = document.documentElement;
+  /* ---- synthesised interface sounds, off until switched on ---- */
+  const SFX = (() => {
+    let ac = null, out = null, on = false, last = 0;
+    try{ on = localStorage.getItem("sfx") === "1"; }catch(e){}
+    const ctx = () => { if(!ac){ const A = window.AudioContext || window.webkitAudioContext; if(!A) return null; ac = new A(); out = ac.createGain(); out.gain.value = .55; out.connect(ac.createDynamicsCompressor()).connect(ac.destination); } if(ac.state === "suspended") ac.resume(); return ac; };
+    function tone(f, d, type, g, f2, delay){ const a = ctx(); if(!a) return; const t = a.currentTime + (delay || 0), o = a.createOscillator(), v = a.createGain(); o.type = type || "sine"; o.frequency.setValueAtTime(f, t); if(f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + .005); v.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(v).connect(out); o.start(t); o.stop(t + d + .03); }
+    function air(d, f1, f2, g){ const a = ctx(); if(!a) return; const t = a.currentTime, n = Math.floor(a.sampleRate * d), b = a.createBuffer(1, n, a.sampleRate), ch = b.getChannelData(0); for(let i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = a.createBufferSource(), bp = a.createBiquadFilter(), v = a.createGain(); s.buffer = b; bp.type = "bandpass"; bp.Q.value = 1.2; bp.frequency.setValueAtTime(f1, t); bp.frequency.exponentialRampToValueAtTime(f2, t + d); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + d * .3); v.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(bp).connect(v).connect(out); s.start(t); }
+    const buzz = ms => { try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} };
+    return {
+      get on(){ return on; },
+      tick(){ if(!on) return; const n = performance.now(); if(n - last < 55) return; last = n; tone(2300 + Math.random() * 400, .03, "sine", .018); },
+      tap(){ if(!on) return; tone(720, .07, "triangle", .045, 1080); buzz(6); },
+      swoosh(dir){ if(!on) return; air(.42, dir > 0 ? 500 : 3400, dir > 0 ? 3400 : 500, .055); },
+      ok(){ if(!on) return; tone(880, .09, "sine", .045); tone(1320, .16, "sine", .04, 0, .07); buzz([6, 40, 6]); },
+      flip(){ if(!on) return; tone(420, .1, "sine", .04, 640); },
+      set(v){ on = v; try{ localStorage.setItem("sfx", v ? "1" : "0"); }catch(e){} if(v){ tone(523, .12, "sine", .05); tone(784, .18, "sine", .045, 0, .08); tone(1046, .26, "sine", .035, 0, .16); } }
+    };
+  })();
+  window.SFX = SFX;
+  const toast = document.querySelector(".sm-toast");
+  const say = m => { toast.textContent = m; toast.classList.add("on"); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove("on"), 1600); };
+  const sync = () => { de.classList.toggle("sfx", SFX.on); document.querySelectorAll("[data-sound]").forEach(b => { b.setAttribute("aria-pressed", SFX.on); b.setAttribute("aria-label", SFX.on ? "Turn interface sound off" : "Turn interface sound on"); }); };
+  const toggleSound = () => { SFX.set(!SFX.on); sync(); say(SFX.on ? "Sound on" : "Sound off"); };
+  // the header is re-rendered by the router, so keep the toggle in sync whenever it reappears
+  new MutationObserver(() => { if(document.querySelector("[data-sound]:not([aria-pressed])")) sync(); }).observe(document.body, {childList:true, subtree:true});
+  sync();
+
+  const HOT = "a,button,[role=button],.ix-r,.feat,summary,label";
+  document.addEventListener("pointerover", e => { const h = e.target.closest(HOT); if(h && !(e.relatedTarget && h.contains(e.relatedTarget))) SFX.tick(); });
+  document.addEventListener("pointerdown", e => { if(e.target.closest(HOT)) SFX.tap(); });
+  document.addEventListener("click", e => {
+    if(e.target.closest("[data-sound]")){ e.preventDefault(); toggleSound(); return; }
+    if(e.target.closest("[data-theme-toggle]")) SFX.flip();
+    if(e.target.closest("[data-copy]")) setTimeout(() => SFX.ok(), 60);
+  });
+  let lastHash = location.hash;
+  addEventListener("hashchange", () => { const deeper = location.hash.split("/").length >= lastHash.split("/").length; SFX.swoosh(deeper ? 1 : -1); lastHash = location.hash; });
+  document.addEventListener("fullscreenchange", () => SFX.swoosh(document.fullscreenElement ? 1 : -1));
+
+  /* ---- reading progress on long pages ---- */
+  const bar = document.querySelector(".sm-prog");
+  const prog = () => { const h = document.documentElement.scrollHeight - innerHeight, long = /^#(work|engineering|strategy)\//.test(location.hash) && h > innerHeight; bar.classList.toggle("on", long); if(long) bar.style.transform = `scaleX(${Math.min(1, scrollY / h)})`; };
+  addEventListener("scroll", () => requestAnimationFrame(prog), {passive:true}); addEventListener("hashchange", () => setTimeout(prog, 500));
+
+  /* ---- featured media leans toward the pointer ---- */
+  document.addEventListener("pointermove", e => {
+    if(RMq.matches || e.pointerType !== "mouse") return;
+    const m = e.target.closest(".feat .media"); if(!m) return;
+    const r = m.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    m.style.transform = `perspective(1400px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateZ(0)`;
+  }, {passive:true});
+  document.addEventListener("pointerout", e => { const m = e.target.closest && e.target.closest(".feat .media"); if(m && !(e.relatedTarget && m.contains(e.relatedTarget))) m.style.transform = ""; });
+
+  /* ---- keyboard ---- */
+  const sheet = document.querySelector(".sm-keys"), open = v => sheet.classList.toggle("on", v ?? !sheet.classList.contains("on"));
+  sheet.addEventListener("click", e => { if(e.target === sheet) open(false); });
+  addEventListener("keydown", e => {
+    if(e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+    if(/input|textarea|select/i.test(e.target.tagName) || e.target.isContentEditable) return;
+    if(document.fullscreenElement) return;
+    const lb = document.getElementById("lb"), mn = document.getElementById("mnav");
+    if((lb && !lb.hidden) || document.querySelector(".dk-pres") || (mn && !mn.hidden)) return;   // a lightbox, deck or menu owns the keys
+    const k = e.key;
+    if(k === "?"){ open(); return; }
+    if(k === "Escape"){ if(sheet.classList.contains("on")){ open(false); return; } if(/^#(work|engineering|strategy)\//.test(location.hash)) history.length > 1 ? history.back() : (location.hash = "#home"); return; }
+    if(k === "s" || k === "S"){ toggleSound(); return; }
+    if(k === "t" || k === "T"){ const b = document.querySelector("[data-theme-toggle]"); if(b) b.click(); return; }
+    if(k === "1") location.hash = "#work"; else if(k === "2") location.hash = "#index"; else if(k === "3") location.hash = "#engineering";
+    else if(k === "n" || k === "N"){ const n = document.querySelector(".cp-next"); if(n) n.click(); }
+  });
+})();
 </script>
 </body>
 </html>
