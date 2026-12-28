@@ -31,12 +31,33 @@
           "value": "public, max-age=600"
         }
       ]
+    },
+    {
+      "source": "/intro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
     }
   ],
   "functions": {
     "api/access.js": {
-      "includeFiles": "{index.html,assets/s/**,media/vault/**}",
+      "includeFiles": "{portfolio.html,assets/s/**,media/vault/**}",
       "maxDuration": 10
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/intro",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/intro/",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
 }

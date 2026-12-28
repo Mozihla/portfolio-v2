@@ -6,7 +6,7 @@
  *   2. The link opens a review page (GET, safe for email link-scanners) with
  *      Approve / Approve all locked work / Decline buttons                → POST /api/access?a=decide
  *   3. Approve creates a grant that expires 24 hours after approval and emails the visitor
- *      a link: https://www.madebydammy.xyz/?access=<grant>#work/<slug>
+ *      a link: https://www.madebydammy.xyz/portfolio?access=<grant>#work/<slug>
  *   4. The site trades the grant for content: the decrypted design-system text (a=open) and
  *      each decrypted image (a=file). Every call re-checks the grant, so after 24 hours
  *      nothing more is served. Visitors never see the access code.
@@ -58,7 +58,7 @@ const ROOT = process.cwd();
 let LOCKS = null;
 function locks() {
   if (LOCKS) return LOCKS;
-  const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const html = fs.readFileSync(path.join(ROOT, "portfolio.html"), "utf8");
   const grab = name => {
     const i = html.indexOf(`window.${name} = `); if (i < 0) return null;
     const j = html.indexOf(";\n", i);
@@ -237,7 +237,7 @@ async function decide(req, res) {
   const exp = Date.now() + GRANT_MS;
   const g = sign({ typ: "grant", email: p.email, name: p.email, scope, exp });
   const first = all ? p.slugs[0] : picked[0];
-  const link = `${SITE}/?access=${encodeURIComponent(g)}#work/${first}`;
+  const link = `${SITE}/portfolio?access=${encodeURIComponent(g)}#work/${first}`;
   const what = all ? "all of Dammy's locked work" : picked.length === 1 ? titles(picked)[0] : `${picked.length} projects`;
   let sent = true;
   try {
