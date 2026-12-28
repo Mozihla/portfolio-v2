@@ -384,19 +384,19 @@ h1 .w.on::before{transform:translateY(-35%) scale(1)}
   const fresh = (s, now) => { spot(s); s.p = 1.6 + Math.random() * 4.2;                 // seconds per twinkle
     s.t0 = now + Math.random() * 3; s.big = Math.random() < .1; s.peak = .7 + Math.random() * .3; return s; };
   function size(){ dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
-    const n = Math.round(W * H / 1000), now = performance.now() / 1000; stars = Array.from({length:n}, () => fresh({}, now - Math.random() * 6)); }
+    const n = Math.round(W * H / 1800), now = performance.now() / 1000; stars = Array.from({length:n}, () => fresh({}, now - Math.random() * 6)); }
   function draw(ms){
     if(!run) return; requestAnimationFrame(draw); if(ms - last < 33) return; last = ms;   // about 30 frames a second is plenty
     const now = ms / 1000, light = root.dataset.theme === "light";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    const c = light ? "20,20,20" : "255,255,255", k = light ? .7 : 1;
+    const c = light ? "20,20,20" : "255,255,255", k = light ? .3 : .45;
     for(const s of stars){
       const u = (now - s.t0) / s.p; if(u < 0) continue;
       if(u >= 1){ fresh(s, now); continue; }                                            // done: wait, then appear somewhere else
       const a = Math.pow(Math.sin(Math.PI * u), 3) * s.peak * k;                          // quick rise, quick fall
       if(a < .02) continue;
       ctx.fillStyle = `rgba(${c},${a.toFixed(3)})`;
-      const z = s.big ? 2 : 1.3; ctx.fillRect(s.x - z / 2, s.y - z / 2, z, z);
+      const z = s.big ? 1.6 : 1.1; ctx.fillRect(s.x - z / 2, s.y - z / 2, z, z);
       if(s.big && a > .45){ ctx.fillStyle = `rgba(${c},${(a * .22).toFixed(3)})`; ctx.fillRect(s.x - 2.5, s.y - .4, 5, .8); ctx.fillRect(s.x - .4, s.y - 2.5, .8, 5); }
     }
   }
