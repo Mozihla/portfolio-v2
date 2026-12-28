@@ -8,7 +8,10 @@ s = open(src).read()
 i = s.lower().find('<!doctype html>', 10)
 if i > 0:
     j = s.rfind('</html>', 0, s.rfind('</html>')); s = s[i:j+7]
-s = s.replace('url(it.woff2)', 'url(/intro/it.woff2)').replace('url(grain.webp)', 'url(/intro/grain.webp)')
+s = s.replace('url(it.woff2)', 'url(/intro/it.woff2)')
+import re
+s = re.sub(r'url\((grain|spark\d)\.webp\)', r'url(/intro/\1.webp)', s)
+s = s
 s = s.replace('"work/', '"/intro/work/').replace("'work/", "'/intro/work/").replace('"art.webp"', '"/intro/art.webp"')
 s = s.replace('https://www.madebydammy.xyz/#', '/portfolio#').replace('https://www.madebydammy.xyz/"', '/portfolio"').replace('https://www.madebydammy.xyz/', '/portfolio')
 fwd = ('<script>\n/* old links (madebydammy.xyz/#work/..., approval links with ?access=) belong to the full portfolio */\n'
