@@ -9,7 +9,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dammy Olayiwola</title>
-<meta name="claude:search" content="A one-page introduction to a product designer and design engineer on a fine halftone-grain background, in a split layout: text on the left and a sticky dithered artwork on a design-canvas grid on the right, framed by a selection box. Selected work is a quiet list of projects with fanned image stacks that spread on hover, with a switch to a grid of framed tiles. A work view slides in with curved rows of project images and an index rail. Optional interface sounds, keyboard shortcuts, dark and light themes.">
+<meta name="claude:search" content="A one-page introduction to a product designer and design engineer on a fine halftone-grain background, in one centred column: a dithered artwork on a design-canvas grid sits in a panel at the top, framed by a selection box. Selected work is a quiet list of projects with fanned image stacks that spread on hover, with a switch to a grid of framed tiles. A work view slides in with curved rows of project images and an index rail. Optional interface sounds, keyboard shortcuts, dark and light themes.">
 <meta name="description" content="Dammy Olayiwola, senior product designer and design engineer. Money products simple enough to trust: fintech, design systems, brand, and working prototypes built with AI.">
 <meta property="og:title" content="Dammy Olayiwola · Product designer and design engineer">
 <meta property="og:description" content="Money products simple enough to trust. The short version of my work, with a door into the full portfolio.">
@@ -54,6 +54,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .left{position:relative;padding:0 var(--pad);min-width:0}
 .stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background-color:var(--chk1);background-image:conic-gradient(var(--chk2) 25%,transparent 0 50%,var(--chk2) 0 75%,transparent 0);background-size:26px 26px;border-left:1px solid var(--line);transition:background-color .45s}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 70% at 50% 45%,transparent 55%,color-mix(in srgb,var(--bg) 70%,transparent))}
+/* desktop: one centred column, the animated art in a centred panel at the top */
+@media (min-width:1000px){
+  .shell{display:flex;flex-direction:column-reverse}
+  .stage{position:relative;top:auto;width:min(1120px,100% - 2 * var(--pad));height:clamp(360px,48vh,520px);margin:84px auto 0;border:1px solid var(--line);border-radius:20px}
+  .left .top{position:fixed;top:0;left:0;right:0;margin:0;padding:0 max(var(--pad),calc((100vw - 1120px) / 2));background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .rail{display:none}
+  .hero{padding-top:clamp(36px,6vh,64px)}
+}
 #dither{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
 
 /* Figma-like selection around whatever the stage is showing */
@@ -610,7 +618,7 @@ const DITHER = (() => {
     if(!cols || !s.img.complete || !s.img.naturalWidth) return;
     const iw = s.img.naturalWidth, ih = s.img.naturalHeight, pad = s.art ? .05 : .13;
     const R0 = rows * area[0], RH = rows * (area[1] - area[0]);
-    const aw = cols * (1 - pad * 2), ah = RH * (1 - pad * 2) * (s.art ? 1 : .86), k = Math.min(aw / iw, ah / ih);
+    const aw = cols * (1 - pad * 2), ah = RH * (1 - pad * 2) * (s.art ? .8 : .86), k = Math.min(aw / iw, ah / ih);
     const w = Math.round(iw * k), h = Math.round(ih * k), x = Math.round((cols - w) / 2), y = Math.round(R0 + (RH - h) / 2 - (s.art ? RH * .02 : 0));
     const o = document.createElement("canvas"); o.width = cols; o.height = rows;
     const g = o.getContext("2d", {willReadFrequently:true}); g.fillStyle = "#fff"; g.fillRect(0, 0, cols, rows); g.imageSmoothingQuality = "high"; g.drawImage(s.img, x, y, w, h);
@@ -787,7 +795,7 @@ const DITHER = (() => {
       a.hidden = true; a.classList.remove("leave", "back");
       b.hidden = false; b.classList.add("enter"); b.classList.toggle("back", dir < 0);
       body.dataset.view = to; scrollTo({top:0, behavior:"instant"});
-      DITHER.setArea(0, to === "work" && innerWidth > 999 ? .58 : 1);
+      DITHER.setArea(0, 1);
       if(to === "work"){ setActive(0, true); requestAnimationFrame(curve); } else DITHER.show(...ART);
       b.querySelectorAll(".rv").forEach(el => el.classList.add("in"));
       setTimeout(() => { b.classList.remove("enter", "back"); busy = false; }, 760);
@@ -856,7 +864,7 @@ const DITHER = (() => {
   }), {rootMargin:"0px 0px -8% 0px"});
   $$(".rv").forEach(el => io.observe(el));
 
-  if(location.hash === "#work"){ $("#home").hidden = true; $("#work").hidden = false; body.dataset.view = "work"; DITHER.setArea(0, innerWidth > 999 ? .58 : 1); $$("#work .rv").forEach(el => el.classList.add("in")); setActive(0, true); requestAnimationFrame(curve); }
+  if(location.hash === "#work"){ $("#home").hidden = true; $("#work").hidden = false; body.dataset.view = "work"; DITHER.setArea(0, 1); $$("#work .rv").forEach(el => el.classList.add("in")); setActive(0, true); requestAnimationFrame(curve); }
 })();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
