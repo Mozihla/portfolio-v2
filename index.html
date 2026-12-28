@@ -9,7 +9,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dammy Olayiwola</title>
-<meta name="claude:search" content="A one-page introduction to a product designer and design engineer on a fine halftone-grain background, in one centred column: a dithered artwork on a design-canvas grid sits in a panel at the top, framed by a selection box. Selected work is a quiet list of projects with fanned image stacks that spread on hover, with a switch to a grid of framed tiles. A work view slides in with curved rows of project images and an index rail. Optional interface sounds, keyboard shortcuts, dark and light themes.">
+<meta name="claude:search" content="A one-page introduction, with a short about that expands on request, to a product designer and design engineer on a fine halftone-grain background, in one centred column: a dithered artwork on a design-canvas grid sits in a panel at the top, framed by a selection box. Selected work is a quiet list of projects with fanned image stacks that spread on hover, with a switch to a grid of framed tiles. A work view slides in with curved rows of project images and an index rail. Optional interface sounds, keyboard shortcuts, dark and light themes.">
 <meta name="description" content="Dammy Olayiwola, senior product designer and design engineer. Money products simple enough to trust: fintech, design systems, brand, and working prototypes built with AI.">
 <meta property="og:title" content="Dammy Olayiwola · Product designer and design engineer">
 <meta property="og:description" content="Money products simple enough to trust. The short version of my work, with a door into the full portfolio.">
@@ -140,6 +140,15 @@ h1 .w.on::before{transform:translateY(-35%) scale(1)}
 .blk h2{font-size:13px;font-weight:500;letter-spacing:-.01em;color:var(--white);margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline}
 .blk h2 a{font-weight:400;font-size:12.5px;color:var(--grey);text-decoration:none;transition:color .25s}.blk h2 a:hover{color:var(--orange)}
 .bio{display:grid;gap:14px;color:var(--ink2);font-size:14.5px}
+.seemore{display:flex;width:fit-content;align-items:center;gap:6px;margin-top:12px;padding:6px 12px 6px 14px;border-radius:999px;border:1px solid var(--pill);font-size:13px;color:var(--ink);transition:border-color .3s,color .3s,transform .4s var(--spring)}
+.seemore i{font-style:normal;color:var(--orange);transition:transform .45s var(--spring)}
+.seemore:hover{border-color:var(--orange);color:var(--white)}
+.seemore[aria-expanded="true"] i{transform:rotate(180deg)}
+.seemore:active{transform:scale(.96)}
+.more-bio{display:grid;gap:14px}
+.more-bio[hidden]{display:none}
+.more-bio.open{animation:bioIn .6s var(--ease)}
+@keyframes bioIn{from{opacity:0;transform:translateY(-6px);filter:blur(4px)}}
 .bio a,.lnk{color:var(--white);text-decoration:none;background:linear-gradient(var(--orange),var(--orange)) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease)}
 .bio a:hover,.lnk:hover{background-size:100% 1px}
 .now{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:5px 11px;border-radius:999px;border:1px solid var(--pill);font-family:var(--mono);font-size:11px;letter-spacing:0;color:var(--ink2)}
@@ -445,9 +454,12 @@ h1 .w.on::before{transform:translateY(-35%) scale(1)}
         <h2>About</h2>
         <div class="bio">
           <p>I’m a senior product designer and design engineer. For seven years I’ve worked where a wrong tap costs someone real money: loans, savings, remittances, wallets, and the consoles banks run them from. At Interswitch I lead design across the <a href="/portfolio#work/vervemobile" data-peek="vervemobile">Verve ecosystem</a> and <a href="/portfolio#work/quickteller-remit" data-peek="quickteller-remit">QuickTeller Remit</a>. I also led the redesign of the Credit Direct app and <a href="/portfolio#work/credit-direct-web" data-peek="credit-direct-web">website</a>, live since November 2026.</p>
+<div class="more-bio" id="more-bio" hidden>
           <p>Before that, two years at Renmoney, where <a href="/portfolio#work/renmoney-loan-optimization" data-peek="renmoney-loan-optimization">loan drop-off fell by 70%</a> and I built the <a href="/portfolio#work/renny-design-system" data-peek="renny-design-system">Renny design system</a>. I co-founded Scrim, a cross-border payments app Chimoney acquired. These days I take my Figma systems into <a href="/portfolio#engineering" data-peek="merchantflow-prototype">working software with Claude</a>, so teams can click the thing before they build it.</p>
           <p>I came into tech from literature and philosophy, which is probably why I care so much about the words on a screen.</p>
+          </div>
         </div>
+        <button class="seemore" type="button" aria-expanded="false" aria-controls="more-bio"><span>See more</span><i aria-hidden="true">↓</i></button>
         <span class="now"><i></i>Nigeria ⇄ Rwanda · open to the right role</span>
       </div>
 
@@ -467,6 +479,17 @@ h1 .w.on::before{transform:translateY(-35%) scale(1)}
           <div><b data-count="70" data-pre="−" data-suf="%">−70%</b><span>loan application drop-off, Renmoney</span></div>
           <div><b>3.0→4.1</b><span>app store rating, Renmoney</span></div>
           <div><b data-count="1000" data-suf="+">1,000+</b><span>sign-ups in Scrim’s first 24 hours</span></div>
+        </div>
+      </div>
+
+      <div class="blk rv">
+        <div class="wtop"><h2>Selected work</h2><div class="r"><a href="/portfolio#index">All projects ↗</a><div class="vt" role="group" aria-label="Layout"><button type="button" data-wv="list" class="on" aria-label="List view" aria-pressed="true"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="3" width="12" height="2" rx="1"/><rect x="2" y="7" width="12" height="2" rx="1"/><rect x="2" y="11" width="12" height="2" rx="1"/></svg></button><button type="button" data-wv="grid" aria-label="Grid view" aria-pressed="false"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9" y="2" width="5" height="5" rx="1.2"/><rect x="2" y="9" width="5" height="5" rx="1.2"/><rect x="9" y="9" width="5" height="5" rx="1.2"/></svg></button></div></div></div>
+        <ol class="ow" id="wlist"></ol>
+        <div class="acts"><button class="go" type="button" data-to="work">Explore work <i>→</i></button></div>
+        <div class="more">
+          <a style="--c:var(--lime)" href="/portfolio#engineering">Product engineering <small>6 builds</small></a>
+          <a style="--c:var(--violet)" href="/portfolio#strategy">Strategy room <small>decks under NDA</small></a>
+          <a style="--c:var(--pink)" href="/portfolio#playground">Playground <small>63 pieces</small></a>
         </div>
       </div>
 
@@ -492,17 +515,6 @@ h1 .w.on::before{transform:translateY(-35%) scale(1)}
           <li><div class="r"><b>Solbase</b><em>Co-founder</em><span>Co-founder.</span></div></li>
         </ul>
         <div class="acts"><a class="go alt" href="/portfolio#profile">See more experience <i>↗</i></a></div>
-      </div>
-
-      <div class="blk rv">
-        <div class="wtop"><h2>Selected work</h2><div class="r"><a href="/portfolio#index">All projects ↗</a><div class="vt" role="group" aria-label="Layout"><button type="button" data-wv="list" class="on" aria-label="List view" aria-pressed="true"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="3" width="12" height="2" rx="1"/><rect x="2" y="7" width="12" height="2" rx="1"/><rect x="2" y="11" width="12" height="2" rx="1"/></svg></button><button type="button" data-wv="grid" aria-label="Grid view" aria-pressed="false"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9" y="2" width="5" height="5" rx="1.2"/><rect x="2" y="9" width="5" height="5" rx="1.2"/><rect x="9" y="9" width="5" height="5" rx="1.2"/></svg></button></div></div></div>
-        <ol class="ow" id="wlist"></ol>
-        <div class="acts"><button class="go" type="button" data-to="work">Explore work <i>→</i></button></div>
-        <div class="more">
-          <a style="--c:var(--lime)" href="/portfolio#engineering">Product engineering <small>6 builds</small></a>
-          <a style="--c:var(--violet)" href="/portfolio#strategy">Strategy room <small>decks under NDA</small></a>
-          <a style="--c:var(--pink)" href="/portfolio#playground">Playground <small>63 pieces</small></a>
-        </div>
       </div>
 
       <div class="foot rv">
@@ -769,6 +781,10 @@ const DITHER = (() => {
   document.addEventListener("pointerout", e => { if(e.target.closest("[data-peek],.card") && !e.relatedTarget?.closest?.("[data-peek],.card")) unpeek(); });
   document.addEventListener("pointerdown", e => { if(e.target.closest("a,button")) SFX.tap(); });
 
+
+  /* About: first paragraph, the rest behind See more */
+  const sm = $(".seemore"), mb = $("#more-bio");
+  if(sm && mb) sm.addEventListener("click", () => { const open = mb.hidden; mb.hidden = !open; mb.classList.toggle("open", open); sm.setAttribute("aria-expanded", open); sm.querySelector("span").textContent = open ? "See less" : "See more"; });
   /* rotating words in the headline */
   const words = $$("h1 .w"); let wi = 0;
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { if(document.hidden) return; words[wi].classList.remove("on"); wi = (wi + 1) % words.length; words[wi].classList.add("on"); }, 2400);
