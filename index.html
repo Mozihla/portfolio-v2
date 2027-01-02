@@ -130,7 +130,7 @@ body.sfx .snd{color:var(--orange)}
 /* home */
 .hero{padding:clamp(40px,9vh,110px) 0 0;max-width:560px}
 h1{font-size:clamp(25px,2.45vw,34px);line-height:1.12;letter-spacing:-.045em;font-weight:500;color:var(--white)}
-h1 .l2{display:block;color:var(--dim)}
+h1 .l2{display:inline;color:var(--dim)}
 h1 .w{position:relative;padding-left:.3em;color:var(--dim);transition:color .5s}
 h1 .w.on{color:var(--white)}
 h1 .w::before{content:"";position:absolute;left:.04em;top:50%;width:.26em;height:.26em;border-radius:50%;background:var(--c,var(--orange));transform:translateY(-35%) scale(0);transition:transform .5s var(--spring)}
@@ -436,7 +436,7 @@ h1 .w.on::before{transform:translateY(-35%) scale(1)}
     <!-- HOME -->
     <section class="view" id="home" aria-label="About Dammy">
       <div class="hero">
-        <h1 class="rv">I’m Dammy. I design money products people trust.<span class="l2">I work in<span class="w on">product</span>,<span class="w" style="--c:var(--blue)">systems</span> and<span class="w" style="--c:var(--lime)">code</span>.</span></h1>
+        <h1 class="rv">I’m Dammy. I design money products people trust. <span class="l2">I work in<span class="w on">product</span>,<span class="w" style="--c:var(--blue)">systems</span> and<span class="w" style="--c:var(--lime)">code</span>.</span></h1>
       </div>
 
       <div class="blk contact rv">
